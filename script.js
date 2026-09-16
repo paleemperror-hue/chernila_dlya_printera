@@ -446,12 +446,6 @@
         test: function (v) { return v.replace(/\D/g, '').length === 11; },
         message: 'Укажите телефон полностью — 10 цифр после кода страны.'
       },
-      email: {
-        el: document.getElementById('f-email'),
-        err: document.getElementById('e-email'),
-        test: function (v) { return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v.trim()); },
-        message: 'Проверьте адрес: он должен быть вида имя@домен.ru'
-      },
       consent: {
         el: document.getElementById('f-consent'),
         err: document.getElementById('e-consent'),
@@ -493,22 +487,6 @@
       });
       phoneEl.addEventListener('blur', function () {
         if (phoneEl.value.replace(/\D/g, '').length <= 1) phoneEl.value = '';
-      });
-    }
-
-    /* E-mail: отсекаем то, чего в адресе быть не может — пробелы,
-       кириллицу и повторную «собаку» */
-    var emailEl = rules.email.el;
-    if (emailEl) {
-      emailEl.addEventListener('input', function () {
-        var v = emailEl.value.replace(/[^\w.@+-]/gi, '').replace(/[а-яё]/gi, '');
-        var at = v.indexOf('@');
-        if (at !== -1) v = v.slice(0, at + 1) + v.slice(at + 1).replace(/@/g, '');
-        if (v !== emailEl.value) {
-          var pos = emailEl.selectionStart - (emailEl.value.length - v.length);
-          emailEl.value = v;
-          emailEl.setSelectionRange(Math.max(0, pos), Math.max(0, pos));
-        }
       });
     }
 

@@ -35,7 +35,6 @@ $config = require $configPath;
 
 $name    = trim(isset($_POST['name']) ? (string)$_POST['name'] : '');
 $phone   = trim(isset($_POST['phone']) ? (string)$_POST['phone'] : '');
-$email   = trim(isset($_POST['email']) ? (string)$_POST['email'] : '');
 $comment = trim(isset($_POST['comment']) ? (string)$_POST['comment'] : '');
 $consent = isset($_POST['consent']) && $_POST['consent'] === '1';
 
@@ -58,10 +57,6 @@ if (strlen($digits) !== 11) {
     $errors[] = 'телефон';
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 150) {
-    $errors[] = 'электронная почта';
-}
-
 if (mb_strlen($comment) > 3000) {
     $errors[] = 'слишком длинный комментарий';
 }
@@ -75,7 +70,7 @@ if ($errors) {
 }
 
 // Защита от инъекции заголовков письма
-foreach (array($name, $email, $phone) as $value) {
+foreach (array($name, $phone) as $value) {
     if (preg_match('/[\r\n]/', $value)) {
         reply(false, 'Некорректные данные.', 422);
     }
@@ -127,7 +122,6 @@ $lines = array(
     '',
     'Имя:         ' . $name,
     'Телефон:     ' . $phone,
-    'Почта:       ' . $email,
     'Комментарий: ' . ($comment !== '' ? "\n" . $comment : '—'),
     '',
     '—',
@@ -146,7 +140,7 @@ $subject = 'Заявка с сайта: ' . $name;
 );
 
 try {
-    sendViaSmtp($config, $subject, $body, $email, $name);
+    sendViaSmtp($config, $subject, $body);
 } catch (Exception $e) {
     error_log('send.php SMTP: ' . $e->getMessage());
     // Заявка уже в журнале, но обещать доставку нельзя — просим продублировать звонком
@@ -162,7 +156,7 @@ reply(true, 'Заявка отправлена.');
  * Минимальный SMTP-клиент: подключение, AUTH LOGIN, письмо.
  * Бросает Exception при любой ошибке протокола.
  */
-function sendViaSmtp($config, $subject, $body, $replyTo, $replyName)
+function sendViaSmtp($config, $subject, $body)
 {
     $host     = (string)$config['smtp_host'];
     $port     = (int)$config['smtp_port'];
@@ -222,8 +216,8 @@ function sendViaSmtp($config, $subject, $body, $replyTo, $replyName)
     $headers = array(
         'From: =?UTF-8?B?' . base64_encode($fromName) . '?= <' . $user . '>',
         'To: ' . $to,
-        // отвечать можно прямо из почты — письмо уйдёт клиенту
-        'Reply-To: =?UTF-8?B?' . base64_encode($replyName) . '?= <' . $replyTo . '>',
+        // Reply-To не ставим: форма больше не спрашивает почту,
+        // ответ уйдёт на сам ящик компании из заголовка From
         'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
         'Date: ' . date('r'),
         'MIME-Version: 1.0',
