@@ -1,0 +1,36 @@
+# Закрываем от посторонних настройки почты и журнал заявок.
+# Файл работает на Apache — на большинстве обычных хостингов это он.
+
+<FilesMatch "^(config|config\.example)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Каталог с журналом заявок и счётчиками защиты от спама
+RedirectMatch 404 ^/\.formdata
+
+# Исходники и служебные файлы не должны отдаваться по HTTP
+<FilesMatch "\.(md|ps1|docx)$">
+    Require all denied
+</FilesMatch>
+
+# Своя страница вместо стандартной ошибки хостинга
+ErrorDocument 404 /404.html
+
+# Кэширование статики: при повторном заходе браузер не перекачивает картинки
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg     "access plus 1 year"
+    ExpiresByType image/png      "access plus 1 year"
+    ExpiresByType image/webp     "access plus 1 year"
+    ExpiresByType image/x-icon   "access plus 1 year"
+    ExpiresByType text/css       "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/html      "access plus 0 seconds"
+</IfModule>
+
+# Сжатие текстовых файлов — страница и стили едут в 3–4 раза легче
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>

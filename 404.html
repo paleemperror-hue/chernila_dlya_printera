@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница не найдена — ООО Фирма «ОЛБО»</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+  /* position+overflow: свечение шириной 120vw иначе вылезает за край и даёт горизонтальную прокрутку */
+  .nf{min-height:100svh; display:flex; align-items:center; text-align:center;
+      position:relative; overflow:hidden}
+  /* селектор с .nf: иначе общее правило .nf p перебивает размер и цвет */
+  .nf .nf__code{
+    font-family:"Inter Tight",sans-serif; font-weight:300; line-height:.9;
+    font-size:clamp(96px,18vw,220px); letter-spacing:-.05em; margin-bottom:26px;
+    background:linear-gradient(168deg,#ffffff 20%,#c4b5fd 65%,#a855f7 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .nf h1{font-size:clamp(24px,3vw,34px); font-weight:400; margin-bottom:16px}
+  .nf p{color:var(--text-2); font-size:17px; line-height:1.6; max-width:46ch; margin:0 auto 34px}
+  .nf__links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  /* мягкое зарево, как у формы заявки */
+  .nf__aura{
+    position:absolute; left:50%; top:44%; transform:translate(-50%,-50%);
+    width:min(900px,120vw); aspect-ratio:1.5/1; z-index:-1; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(123,47,247,.28), transparent 72%);
+    filter:blur(24px);
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header__inner container">
+    <a class="brand" href="index.html" aria-label="ООО Фирма ОЛБО — на главную">
+      <picture><source srcset="assets/img/logo-light.webp" type="image/webp"><img class="brand__logo" src="assets/img/logo-light.png" alt="" width="900" height="417"></picture>
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__name">ООО&nbsp;Фирма&nbsp;«ОЛБО»</span>
+    </a>
+    <div class="header__actions" style="margin-left:auto">
+      <a class="btn btn--quiet btn--sm" href="index.html">На главную</a>
+    </div>
+  </div>
+</header>
+
+<main class="nf">
+  <div class="nf__aura" aria-hidden="true"></div>
+  <div class="container">
+    <p class="nf__code">404</p>
+    <h1>Такой страницы нет</h1>
+    <p>Похоже, адрес набран с ошибкой или страница переехала.
+      Вернитесь на главную — там весь каталог цветов свечения и форма заявки.</p>
+    <div class="nf__links">
+      <a class="btn btn--primary" href="index.html">На главную</a>
+      <a class="btn btn--quiet" href="index.html#lineup">Посмотреть линейку</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__bottom">
+    <p>© <span id="year">2026</span> ООО Фирма «ОЛБО». Все права защищены.</p>
+    <p><a href="tel:+74999669706">+7 (499) 966-97-06</a></p>
+  </div>
+</footer>
+
+<script src="script.js?v=3" defer></script>
+</body>
+</html>

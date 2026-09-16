@@ -1,5 +1,5 @@
 /* =========================================================
-   ООО Фирма «ОЛБО» — лендинг люминесцентных чернил
+   ООО Фирма «ОЛБО» — лендинг флуоресцентных чернил
    Vanilla JS: слайдер день/УФ, меню, аккордеон, формы, анимации
    ========================================================= */
 (function () {
@@ -11,16 +11,30 @@
   function initCompare(root) {
     var handle = root.querySelector('.cmp__handle');
     var followHover = root.dataset.hover === '1';
+    // Плашки режимов могут жить вне .cmp (в hero они лежат в самой секции)
+    var scope = root.closest('[data-cmp-scope]') || root;
+    var tagL = scope.querySelector('.cmp__tag--l');
+    var tagR = scope.querySelector('.cmp__tag--r');
     var pos = 50;
     var dragging = false;
     var raf = null;
 
+    // Левая плашка описывает нижний слой, правая — верхний.
+    // Активен тот режим, который занимает больше половины кадра.
+    function lights() {
+      var leftLive = pos > 52;
+      var rightLive = pos < 48;
+      if (tagL) { tagL.classList.toggle('is-live', leftLive); tagL.classList.toggle('is-dim', rightLive); }
+      if (tagR) { tagR.classList.toggle('is-live', rightLive); tagR.classList.toggle('is-dim', leftLive); }
+    }
+
     function apply() {
       raf = null;
       root.style.setProperty('--pos', pos + '%');
+      lights();
       if (handle) {
         handle.setAttribute('aria-valuenow', Math.round(pos));
-        handle.setAttribute('aria-valuetext', Math.round(pos) + ' процентов УФ-света');
+        handle.setAttribute('aria-valuetext', Math.round(pos) + ' процентов ' + (root.dataset.unit || 'УФ-света'));
       }
     }
     function set(next) {
@@ -73,56 +87,56 @@
       handle.addEventListener('click', function (e) { e.preventDefault(); });
     }
 
-    // Демонстрация при первом появлении в зоне видимости
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-      var shown = false;
-      var demo = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting || shown) return;
-          shown = true;
-          demo.disconnect();
-          var start = null, from = 50, to = 18, back = 78, dur = 1500;
-          function tick(ts) {
-            if (start === null) start = ts;
-            var t = Math.min(1, (ts - start) / dur);
-            var e2 = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // easeInOutQuad
-            var val = e2 < 0.5 ? from + (to - from) * (e2 * 2)
-                               : to + (back - to) * ((e2 - 0.5) * 2);
-            set(val);
-            if (t < 1) requestAnimationFrame(tick); else set(50);
-          }
-          setTimeout(function () { requestAnimationFrame(tick); }, 450);
-        });
-      }, { threshold: 0.45 });
-      demo.observe(root);
-    }
-
+    // Автодемонстрации нет намеренно: ползунок стоит ровно по центру
+    // и трогается только от действий пользователя.
     apply();
   }
   document.querySelectorAll('[data-cmp]').forEach(initCompare);
 
-  /* ---------- 2. Мобильное меню ---------- */
+  /* ---------- 2. Полноэкранное меню ---------- */
   var burger = document.getElementById('burger');
-  var nav = document.getElementById('nav');
-  if (burger && nav) {
+  var menu = document.getElementById('menu');
+  if (burger && menu) {
+    function closeMenu() {
+      menu.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Открыть меню');
+      document.body.classList.remove('is-locked');
+      setTimeout(function () {
+        if (!menu.classList.contains('is-open')) menu.hidden = true;
+      }, 400);
+    }
+    function openMenu() {
+      menu.hidden = false;
+      // принудительный reflow, чтобы стартовое состояние успело примениться
+      // до старта перехода (requestAnimationFrame заморожен в скрытой вкладке)
+      void menu.offsetHeight;
+      menu.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Закрыть меню');
+      document.body.classList.add('is-locked');
+    }
     burger.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      menu.classList.contains('is-open') ? closeMenu() : openMenu();
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('is-open');
-        burger.setAttribute('aria-expanded', 'false');
-        burger.setAttribute('aria-label', 'Открыть меню');
-      }
+    menu.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') closeMenu();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) burger.click();
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) closeMenu();
     });
   }
 
-  /* ---------- 3. Хедер: тень при скролле ---------- */
+  /* ---------- 3. Логотип и название — возврат к первому экрану ---------- */
+  document.querySelectorAll('[data-to-top]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+
+  /* ---------- 4. Хедер: фон при скролле ---------- */
   var header = document.querySelector('.header');
   var onScroll = function () {
     if (header) header.classList.toggle('is-stuck', window.scrollY > 12);
@@ -130,7 +144,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- 4. Подсветка активного пункта меню ---------- */
+  /* ---------- 5. Подсветка активного пункта меню ---------- */
   var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id], footer[id]'));
   var navLinks = {};
   document.querySelectorAll('.nav a[href^="#"]').forEach(function (a) {
@@ -150,7 +164,26 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
-  /* ---------- 5. Появление блоков при скролле ---------- */
+  /* ---------- 6. Появление блоков при скролле ---------- */
+  // Каскад внутри сеток и списков: каждому соседу свой индекс
+  ['.grid', '.steps', '.terms__grid', '.theses', '.faq'].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (group) {
+      var i = 0;
+      Array.prototype.forEach.call(group.children, function (child) {
+        if (child.classList.contains('reveal')) child.style.setProperty('--i', i++);
+      });
+    });
+  });
+
+  // Заголовки с маской: клипуем внутренний span, иначе clip-path обнуляет
+  // площадь пересечения и IntersectionObserver по элементу не срабатывает
+  document.querySelectorAll('.reveal[data-anim="mask"]').forEach(function (el) {
+    var span = document.createElement('span');
+    span.className = 'mask';
+    while (el.firstChild) span.appendChild(el.firstChild);
+    el.appendChild(span);
+  });
+
   var revealables = document.querySelectorAll('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealables.forEach(function (el) { el.classList.add('is-in'); });
@@ -161,45 +194,180 @@
         entry.target.classList.add('is-in');
         obs.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
     revealables.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- 6. Аккордеон FAQ ---------- */
+  // Запуск вступительной анимации hero
+  void document.body.offsetHeight;
+  document.body.classList.add('is-ready');
+
+  /* ---------- 7. Параллакс текста hero ----------
+     Двигаем текст, а не фон: кадр остаётся целым, без лишнего зума. */
+  var hero = document.querySelector('.hero');
+  // Параллакс — только для наложенной раскладки первого экрана (десктоп).
+  // На планшете и телефоне кадр стоит отдельным блоком над текстом: сдвигать
+  // и гасить там нечего, а затухание выглядело как пропажа фотографии.
+  var overlayHero = window.matchMedia('(min-width:1041px)');
+  if (hero && !reduceMotion) {
+    var pRaf = null;
+    var wasVisible = true;
+    var applyParallax = function () {
+      pRaf = null;
+      if (!overlayHero.matches) {
+        // Стопка: снимаем всё, что мог выставить параллакс до смены ширины
+        hero.style.removeProperty('--py');
+        hero.style.removeProperty('--pfade');
+        return;
+      }
+      var y = window.scrollY;
+      var vh = window.innerHeight;
+      if (y > vh) {
+        // Ниже первого экрана слой не нужен: гасим и снимаем сдвиг
+        if (wasVisible) { hero.style.setProperty('--py', '0px'); hero.style.setProperty('--pfade', '0'); wasVisible = false; }
+        return;
+      }
+      wasVisible = true;
+      // Весь передний слой (текст, плашки режимов, подсказка) едет одним
+      // и тем же сдвигом — взаимные расстояния сохраняются, наложения нет.
+      // Пишем в отдельное свойство translate, чтобы не затирать transform у плашек.
+      hero.style.setProperty('--py', (y * 0.28).toFixed(1) + 'px');
+      hero.style.setProperty('--pfade', Math.max(0, 1 - (y / vh) * 1.5).toFixed(3));
+    };
+    var schedule = function () {
+      if (pRaf === null) pRaf = requestAnimationFrame(applyParallax);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    // При повороте экрана и смене ширины раскладка переключается — иначе
+    // на телефоне оставались висеть сдвиг и прозрачность от десктопной версии
+    window.addEventListener('resize', schedule, { passive: true });
+    if (overlayHero.addEventListener) overlayHero.addEventListener('change', schedule);
+    schedule();
+  }
+
+  /* ---------- 8. Блик на карточках, следующий за курсором ---------- */
+  if (window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.card, .fact, .term, .step').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- 9. Счётчики в блоке «Условия» ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(entry.target);
+        var el = entry.target;
+        var target = parseInt(el.dataset.count, 10);
+        if (isNaN(target)) return;
+        var started = null, dur = 900;
+        function tick(ts) {
+          if (started === null) started = ts;
+          var t = Math.min(1, (ts - started) / dur);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased);
+          if (t < 1) requestAnimationFrame(tick); else el.textContent = target;
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* ---------- 10. Шаги: переключение подложки ---------- */
+  var stepsRoot = document.getElementById('steps');
+  var stepsBg = document.querySelector('.steps__bg');
+  if (stepsRoot && stepsBg) {
+    var slides = Array.prototype.slice.call(stepsBg.querySelectorAll('img'));
+    var stepBtns = Array.prototype.slice.call(stepsRoot.querySelectorAll('.step'));
+
+    function showStep(n) {
+      stepBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.step === n)); });
+      slides.forEach(function (img) {
+        if (img.dataset.step === n) {
+          // возвращаем кадр в стартовую позицию справа без анимации, затем впускаем
+          img.style.transition = 'none';
+          img.classList.remove('is-leaving');
+          void img.offsetWidth;
+          img.style.transition = '';
+          img.classList.add('is-active');
+        } else if (img.classList.contains('is-active')) {
+          img.classList.remove('is-active');
+          img.classList.add('is-leaving');   // уходит влево
+        }
+      });
+    }
+
+    var canHover = window.matchMedia('(hover:hover)').matches;
+
+    stepBtns.forEach(function (btn) {
+      function activate() {
+        if (btn.getAttribute('aria-pressed') === 'true') return;
+        showStep(btn.dataset.step);
+      }
+      // Мышь: достаточно навести. Тач и клавиатура: клик и фокус.
+      if (canHover) btn.addEventListener('mouseenter', activate);
+      btn.addEventListener('focus', activate);
+      btn.addEventListener('click', activate);
+    });
+  }
+
+  /* Подсветка карточек в «Преимуществах» и «Перед заказом» — чистый CSS :hover,
+     скрипт для неё не нужен: состояние нигде не сохраняется и ничем не управляет. */
+
+  /* ---------- 11. Аккордеон FAQ ---------- */
   document.querySelectorAll('.faq__q').forEach(function (btn) {
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
     if (!panel) return;
 
-    function close(instant) {
-      btn.setAttribute('aria-expanded', 'false');
-      if (instant || reduceMotion) { panel.hidden = true; panel.style.height = ''; return; }
-      panel.style.height = panel.scrollHeight + 'px';
-      requestAnimationFrame(function () {
-        panel.style.transition = 'height .38s cubic-bezier(.22,.61,.36,1)';
-        panel.style.height = '0px';
-      });
-      panel.addEventListener('transitionend', function done() {
+    var DUR = 380;
+    var timer = null;
+
+    // Снимаем inline-высоту после анимации. Подстраховываемся таймером:
+    // transitionend может не прийти, если переходы в браузере не идут.
+    function settle(hide) {
+      clearTimeout(timer);
+      function done() {
         panel.removeEventListener('transitionend', done);
-        panel.hidden = true;
+        clearTimeout(timer);
         panel.style.transition = '';
         panel.style.height = '';
-      });
+        if (hide) panel.hidden = true;
+      }
+      panel.addEventListener('transitionend', done);
+      timer = setTimeout(done, DUR + 80);
+    }
+
+    function close(instant) {
+      btn.setAttribute('aria-expanded', 'false');
+      clearTimeout(timer);
+      if (instant || reduceMotion) { panel.hidden = true; panel.style.height = ''; return; }
+      panel.style.height = panel.scrollHeight + 'px';
+      void panel.offsetHeight;
+      panel.style.transition = 'height ' + DUR + 'ms cubic-bezier(.22,.61,.36,1)';
+      panel.style.height = '0px';
+      settle(true);
     }
 
     function open() {
       btn.setAttribute('aria-expanded', 'true');
+      clearTimeout(timer);
       panel.hidden = false;
+      panel.style.height = '';
       if (reduceMotion) return;
+      // высоту цели измеряем до обнуления, иначе получаем 0
+      var target = panel.scrollHeight;
       panel.style.height = '0px';
-      requestAnimationFrame(function () {
-        panel.style.transition = 'height .38s cubic-bezier(.22,.61,.36,1)';
-        panel.style.height = panel.scrollHeight + 'px';
-      });
-      panel.addEventListener('transitionend', function done() {
-        panel.removeEventListener('transitionend', done);
-        panel.style.transition = '';
-        panel.style.height = '';
-      });
+      void panel.offsetHeight;
+      panel.style.transition = 'height ' + DUR + 'ms cubic-bezier(.22,.61,.36,1)';
+      panel.style.height = target + 'px';
+      settle(false);
     }
 
     btn.addEventListener('click', function () {
@@ -214,48 +382,55 @@
     });
   });
 
-  /* ---------- 7. Кнопки «Оставить заявку» по цвету ---------- */
-  var colorSelect = document.getElementById('f-color');
+  /* ---------- 12. Переход к форме заявки ---------- */
+  // Ведём не к началу секции, а к самой форме: заголовок уходит выше экрана,
+  // и бланк занимает почти всю видимую площадь — заполнять его удобнее
+  function scrollToForm() {
+    var shell = document.querySelector('.form__shell');
+    if (!shell) return;
+    var headerH = document.querySelector('.header');
+    var offset = (headerH ? headerH.offsetHeight : 76) + 18;
+    var top = shell.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  function focusName() {
+    setTimeout(function () {
+      var name = document.getElementById('f-name');
+      if (name) name.focus({ preventScroll: true });
+    }, reduceMotion ? 0 : 700);
+  }
+
+  // Все ссылки «Оставить заявку» — в шапке, меню, hero и подвале
+  document.querySelectorAll('a[href="#order"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      scrollToForm();
+      focusName();
+    });
+  });
+
+  // Кнопки в карточках линейки заодно подставляют цвет в комментарий
   var commentField = document.getElementById('f-comment');
   document.querySelectorAll('[data-order]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var value = btn.dataset.order;
-      if (colorSelect) {
-        var matched = Array.prototype.some.call(colorSelect.options, function (opt) {
-          if (opt.text === value) { colorSelect.value = opt.value || opt.text; return true; }
-          return false;
-        });
-        if (matched) {
-          colorSelect.classList.add('is-flash');
-          setTimeout(function () { colorSelect.classList.remove('is-flash'); }, 1200);
-        }
-      }
       if (commentField && !commentField.value) {
         commentField.value = 'Интересует: ' + value + '. ';
       }
-      var order = document.getElementById('order');
-      if (order) order.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-      setTimeout(function () {
-        var name = document.getElementById('f-name');
-        if (name) name.focus({ preventScroll: true });
-      }, reduceMotion ? 0 : 700);
+      scrollToForm();
+      focusName();
     });
   });
 
-  /* ---------- 8. Валидация формы ---------- */
+  /* ---------- 13. Валидация формы ---------- */
   var form = document.getElementById('orderForm');
   if (form) {
     var success = document.getElementById('formSuccess');
 
     // Скрываем прошлое подтверждение, как только форму начали заполнять заново
-
-
-    form.addEventListener("input", function () { if (success && !success.hidden) success.hidden = true; });
-
-
-    form.addEventListener("change", function () { if (success && !success.hidden) success.hidden = true; });
-
-
+    form.addEventListener('input', function () { if (success && !success.hidden) success.hidden = true; });
+    form.addEventListener('change', function () { if (success && !success.hidden) success.hidden = true; });
 
     var rules = {
       name: {
@@ -264,17 +439,18 @@
         test: function (v) { return v.trim().length >= 2; },
         message: 'Пожалуйста, укажите имя — минимум 2 символа.'
       },
-      contact: {
-        el: document.getElementById('f-contact'),
-        err: document.getElementById('e-contact'),
-        test: function (v) {
-          var s = v.trim();
-          var isEmail = /^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-Я]{2,}$/.test(s);
-          var digits = s.replace(/\D/g, '');
-          var isPhone = /^[\d\s()+\-]+$/.test(s) && digits.length >= 10 && digits.length <= 15;
-          return isEmail || isPhone;
-        },
-        message: 'Укажите телефон (не менее 10 цифр) или корректный e-mail.'
+      phone: {
+        el: document.getElementById('f-phone'),
+        err: document.getElementById('e-phone'),
+        // маска не даёт ввести лишнее, поэтому здесь достаточно проверить полноту
+        test: function (v) { return v.replace(/\D/g, '').length === 11; },
+        message: 'Укажите телефон полностью — 10 цифр после кода страны.'
+      },
+      email: {
+        el: document.getElementById('f-email'),
+        err: document.getElementById('e-email'),
+        test: function (v) { return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v.trim()); },
+        message: 'Проверьте адрес: он должен быть вида имя@домен.ru'
       },
       consent: {
         el: document.getElementById('f-consent'),
@@ -283,6 +459,58 @@
         message: 'Без согласия на обработку персональных данных мы не сможем принять заявку.'
       }
     };
+
+    /* Маска телефона: +7 (999) 123-45-67.
+       Лишние цифры просто не набираются — обрезаем до 11 знаков. */
+    var phoneEl = rules.phone.el;
+    if (phoneEl) {
+      function formatPhone(raw) {
+        var d = raw.replace(/\D/g, '');
+        if (!d) return '';
+        // 8 и 7 в начале считаем кодом страны, остальное дополняем семёркой
+        if (d[0] === '8' || d[0] === '7') d = '7' + d.slice(1);
+        else d = '7' + d;
+        d = d.slice(0, 11);
+
+        var out = '+7';
+        if (d.length > 1) out += ' (' + d.slice(1, 4);
+        if (d.length >= 5) out += ') ' + d.slice(4, 7);
+        if (d.length >= 8) out += '-' + d.slice(7, 9);
+        if (d.length >= 10) out += '-' + d.slice(9, 11);
+        return out;
+      }
+
+      phoneEl.addEventListener('input', function () {
+        // курсор в конце строки — обычный ввод; в середине позицию не трогаем
+        var atEnd = phoneEl.selectionStart === phoneEl.value.length;
+        var next = formatPhone(phoneEl.value);
+        if (next === phoneEl.value) return;
+        phoneEl.value = next;
+        if (atEnd) phoneEl.setSelectionRange(next.length, next.length);
+      });
+      phoneEl.addEventListener('focus', function () {
+        if (!phoneEl.value) phoneEl.value = '+7 ';
+      });
+      phoneEl.addEventListener('blur', function () {
+        if (phoneEl.value.replace(/\D/g, '').length <= 1) phoneEl.value = '';
+      });
+    }
+
+    /* E-mail: отсекаем то, чего в адресе быть не может — пробелы,
+       кириллицу и повторную «собаку» */
+    var emailEl = rules.email.el;
+    if (emailEl) {
+      emailEl.addEventListener('input', function () {
+        var v = emailEl.value.replace(/[^\w.@+-]/gi, '').replace(/[а-яё]/gi, '');
+        var at = v.indexOf('@');
+        if (at !== -1) v = v.slice(0, at + 1) + v.slice(at + 1).replace(/@/g, '');
+        if (v !== emailEl.value) {
+          var pos = emailEl.selectionStart - (emailEl.value.length - v.length);
+          emailEl.value = v;
+          emailEl.setSelectionRange(Math.max(0, pos), Math.max(0, pos));
+        }
+      });
+    }
 
     function fieldWrap(el) { return el.closest('.field'); }
 
@@ -329,25 +557,79 @@
         return;
       }
 
-      // Реальной отправки нет — демонстрационное подтверждение
       var submitBtn = form.querySelector('button[type="submit"]');
+      var sendError = document.getElementById('formError');
+      if (sendError) sendError.hidden = true;
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Отправляем…';
       }
-      setTimeout(function () {
-        form.reset();
-        Object.keys(rules).forEach(function (key) { showError(rules[key], false); });
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Отправить заявку'; }
-        if (success) {
-          success.hidden = false;
-          success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-        }
-      }, 500);
+
+      var data = new FormData(form);
+      data.set('consent', form.consent && form.consent.checked ? '1' : '');
+
+      fetch(form.getAttribute('action') || 'send.php', {
+        method: 'POST',
+        body: data,
+        headers: { 'X-Requested-With': 'fetch' }
+      })
+        .then(function (res) {
+          // сервер всегда отвечает JSON, но при сбое хостинга может прийти HTML
+          return res.json().catch(function () {
+            throw new Error('Сервер вернул неожиданный ответ.');
+          });
+        })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.message) || 'Не удалось отправить заявку.');
+
+          form.reset();
+          Object.keys(rules).forEach(function (key) { showError(rules[key], false); });
+          if (success) {
+            success.hidden = false;
+            success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          }
+        })
+        .catch(function (err) {
+          if (sendError) {
+            sendError.textContent = err.message
+              + ' Можно позвонить нам: +7 (499) 966-97-06.';
+            sendError.hidden = false;
+            sendError.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          }
+        })
+        .finally(function () {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Отправить заявку'; }
+        });
     });
   }
 
-  /* ---------- 9. Год в футере ---------- */
+  /* ---------- 14. Уведомление о cookies ---------- */
+  var cookieBox = document.getElementById('cookie');
+  var cookieOk = document.getElementById('cookieOk');
+  if (cookieBox && cookieOk) {
+    var COOKIE_KEY = 'olbo-cookie-ok';
+    var accepted = false;
+    try { accepted = localStorage.getItem(COOKIE_KEY) === '1'; } catch (e) { /* приватный режим */ }
+
+    if (!accepted) {
+      // Показываем через 3 секунды и держим, пока не нажмут «ОК»:
+      // ни клик мимо, ни скролл, ни Escape плашку не закрывают
+      setTimeout(function () {
+        cookieBox.hidden = false;
+        void cookieBox.offsetHeight;
+        cookieBox.classList.add('is-in');
+      }, 3000);
+
+      cookieOk.addEventListener('click', function () {
+        cookieBox.classList.remove('is-in');
+        try { localStorage.setItem(COOKIE_KEY, '1'); } catch (e) { /* не сохраняем — покажем снова */ }
+        setTimeout(function () { cookieBox.hidden = true; }, 600);
+      });
+    }
+  }
+
+  /* ---------- 15. Год в футере ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 

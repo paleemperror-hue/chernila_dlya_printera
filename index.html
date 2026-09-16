@@ -3,20 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Люминесцентные чернила для струйных принтеров — ООО Фирма «ОЛБО»</title>
-<meta name="description" content="Люминесцентные (флуоресцентные) чернила ОЛБО для обычных струйных принтеров: невидимы при дневном свете, светятся под УФ 365 и 254 нм. Защита документов, скрытые изображения, светящийся декор. Производство под заказ от 10 мл.">
-<meta name="theme-color" content="#07060d">
-<meta property="og:title" content="Невидимы при свете. Светятся под УФ. — Чернила ОЛБО">
-<meta property="og:description" content="Люминесцентные чернила для струйных принтеров. Скрытые метки, секретные изображения, светящийся декор.">
+<title>Флуоресцентные чернила для струйных принтеров — ООО Фирма «ОЛБО»</title>
+<meta name="description" content="Флуоресцентные (люминесцентные) чернила ОЛБО для обычных струйных принтеров: невидимы при дневном освещении, светятся под УФ 365 и 254 нм. Защита документов, скрытые изображения, светящийся декор. Производство под заказ от 10 мл.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Невидимы при дневном освещении. Светятся под ультрафиолетом. — Чернила ОЛБО">
+<meta property="og:description" content="Флуоресцентные чернила для струйных принтеров. Скрытые метки, секретные изображения, светящийся декор.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/hero-uv.jpg">
-<link rel="icon" href="assets/img/logo.png">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ООО Фирма «ОЛБО»">
+<!-- ПЕРЕД ПУБЛИКАЦИЕЙ: раскомментируйте и подставьте домен —
+     без них поисковики могут посчитать адреса с utm-метками разными страницами
+<link rel="canonical" href="https://___ваш-домен___/">
+<meta property="og:url" content="https://___ваш-домен___/">
+-->
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-day.jpg">
-<link rel="preload" as="image" href="assets/img/hero-uv.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/img/hero-day.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/img/hero-uv.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+
+<!-- Микроразметка schema.org.
+     После выбора домена подставьте его в "url" и "@id" (сейчас там относительные пути),
+     иначе поисковики свяжут сущности только в пределах этой страницы. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#olbo",
+      "name": "ООО Фирма «ОЛБО»",
+      "legalName": "Общество с ограниченной ответственностью Фирма «ОЛБО»",
+      "description": "Производство флуоресцентных чернил для струйных принтеров и органических люминофоров марки «Орлюм». Разработка составов под задачу заказчика.",
+      "logo": "assets/img/logo.png",
+      "image": "assets/img/hero-uv.jpg",
+      "telephone": "+7-499-966-97-06",
+      "email": "info@firma-olbo.ru",
+      "taxID": "7718042698",
+      "vatID": "7718042698",
+      "identifier": [
+        { "@type": "PropertyValue", "name": "ИНН", "value": "7718042698" },
+        { "@type": "PropertyValue", "name": "КПП", "value": "771801001" },
+        { "@type": "PropertyValue", "name": "ОГРН", "value": "1027700363888" }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "107143",
+        "addressLocality": "Москва",
+        "addressCountry": "RU",
+        "streetAddress": "1-й Иртышский проезд, д. 10А, стр. 1"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+7-499-966-97-06",
+        "email": "info@firma-olbo.ru",
+        "availableLanguage": "Russian"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:30",
+        "closes": "17:00"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "#ink",
+      "name": "Флуоресцентные чернила для струйных принтеров",
+      "description": "Бесцветные чернила на водной основе для бытовых и офисных струйных принтеров. Отпечаток невидим при дневном освещении и проявляется ярким свечением под УФ-лампой 365 нм.",
+      "image": "assets/img/hero-uv.jpg",
+      "category": "Расходные материалы для печати",
+      "brand": { "@type": "Brand", "name": "Орлюм" },
+      "manufacturer": { "@id": "#olbo" },
+      "material": "Водная основа с органическими люминофорами «Орлюм»",
+      "hasMeasurement": {
+        "@type": "QuantitativeValue",
+        "name": "Минимальная партия",
+        "value": 10,
+        "unitCode": "MLT"
+      },
+      "additionalProperty": [
+        { "@type": "PropertyValue", "name": "Длина волны УФ", "value": "365 нм; часть составов — 254 нм" },
+        { "@type": "PropertyValue", "name": "Основа", "value": "Водная, без агрессивных растворителей" },
+        { "@type": "PropertyValue", "name": "Подложки", "value": "Бумага, картон, плёнка без оптических отбеливателей" },
+        { "@type": "PropertyValue", "name": "Оборудование", "value": "Бытовые и офисные струйные принтеры (СНПЧ или перезаправляемые картриджи)" },
+        { "@type": "PropertyValue", "name": "Цвета свечения", "value": "Белое, зелёное, жёлто-зелёное, жёлтое, оранжевое, красное, голубое, а также индивидуальный подбор" },
+        { "@type": "PropertyValue", "name": "Срок годности", "value": "12 месяцев с даты производства" },
+        { "@type": "PropertyValue", "name": "Условия хранения", "value": "От +15 до +35 °C, без прямых солнечных лучей" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему на обычной офисной бумаге ничего не светится?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В офисную бумагу добавляют оптические отбеливатели. Под ультрафиолетом они дают собственное холодное синее свечение по всей площади листа — оно перебивает свечение чернил, и рисунок в нём просто теряется. Нужна бумага, картон или плёнка без оптических отбеливателей: дизайнерская, крафтовая, небелёная. Тогда светится только рисунок, а фон остаётся тёмным."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "С какими принтерами совместимы чернила?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "С бытовыми и офисными струйными принтерами — через СНПЧ или перезаправляемые картриджи. Специальное оборудование не требуется. При этом печатающие головки у моделей разные, поэтому перед тиражом обязательно сделайте тестовую печать на своём аппарате: так вы сразу увидите и яркость свечения, и как состав ложится на выбранную подложку."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Насколько состав безопасен? Можно давать детям?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Чернила сделаны на водной основе с органическими люминофорами «Орлюм», без агрессивных растворителей и резкого запаха. Состав подходит для детских творческих проектов — при обычных мерах предосторожности: под присмотром взрослых, не внутрь, избегая попадания в глаза. Отпечатанные работы после высыхания безопасны в обращении."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какой минимальный объём и сколько ждать заказ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Минимальная партия — от 10 мл, этого достаточно для тестов и небольших тиражей. Продукт производится под заказ, поэтому срок изготовления обсуждается индивидуально: он зависит от цвета свечения, объёма и текущей загрузки производства. Точный срок мы называем при подтверждении заказа — до оплаты."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужна ли УФ-лампа и какая именно?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, без источника ультрафиолета изображение увидеть нельзя — в этом и смысл продукта. Подойдёт недорогой УФ-фонарик или лампа с длиной волны 365 нм; часть составов отзывается также на 254 нм. Для проверки документов обычно хватает карманного фонарика, для оформления мероприятий используют стационарные УФ-светильники."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Возможна ли полноцветная печать несколькими цветами свечения?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Цвета свечения комбинируются в одном изображении — от простой двухцветной защитной схемы до полноцветного сюжета. Для этого под флуоресцентные составы отводят несколько каналов принтера. Мы поможем подобрать набор цветов под ваш макет и подскажем, как развести каналы."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как хранить чернила и сколько они живут?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Хранить в плотно закрытой таре, избегая прямых солнечных лучей, при температуре от +15 до +35 °C. Срок годности — 12 месяцев с даты производства. Поскольку мы производим партии под заказ, вы получаете свежий состав с максимальным остаточным сроком."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -25,336 +172,323 @@
 <!-- ================= HEADER ================= -->
 <header class="header" id="top">
   <div class="header__inner container">
-    <a class="brand" href="#top" aria-label="ООО Фирма ОЛБО — на главную">
-      <span class="brand__plate">
-        <img class="brand__logo" src="assets/img/logo.png" alt="Логотип ОЛБО" width="900" height="417">
-        <span class="brand__name">ООО Фирма «ОЛБО»</span>
-      </span>
+    <a class="brand" href="#hero" data-to-top aria-label="ООО Фирма ОЛБО — наверх страницы">
+      <picture><source srcset="assets/img/logo-light.webp" type="image/webp"><img class="brand__logo" src="assets/img/logo-light.png" alt="" width="900" height="417"></picture>
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__name">ООО&nbsp;Фирма&nbsp;«ОЛБО»</span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="Основная навигация">
+    <nav class="nav" aria-label="Основная навигация">
       <a href="#product">Продукт</a>
-      <a href="#how">Как это работает</a>
-      <a href="#benefits">Преимущества</a>
       <a href="#usecases">Применение</a>
       <a href="#lineup">Линейка</a>
-      <a href="#terms">Условия</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contacts">Контакты</a>
-      <a class="nav__cta" href="#order">Оставить заявку</a>
+      <a href="#faq">Частые вопросы</a>
     </nav>
 
     <div class="header__actions">
+      <a class="header__phone" href="tel:+74999669706">+7&nbsp;(499)&nbsp;966-97-06</a>
       <a class="btn btn--primary btn--sm" href="#order">Оставить заявку</a>
-      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
+<!-- Полноэкранное меню -->
+<div class="menu" id="menu" hidden>
+  <div class="menu__inner container">
+    <nav class="menu__nav" aria-label="Все разделы">
+      <a href="#product" style="--i:0">Продукт</a>
+      <a href="#how" style="--i:1">Как это работает</a>
+      <a href="#usecases" style="--i:2">Применение</a>
+      <a href="#lineup" style="--i:3">Линейка</a>
+      <a href="#benefits" style="--i:4">Преимущества</a>
+      <a href="#notice" style="--i:5">Перед заказом</a>
+      <a href="#terms" style="--i:6">Условия</a>
+      <a href="#faq" style="--i:7">Частые вопросы</a>
+      <a href="#contacts" style="--i:8">Контакты</a>
+    </nav>
+    <a class="btn btn--primary menu__cta" href="#order" style="--i:9">Оставить заявку</a>
+  </div>
+</div>
+
 <main id="main">
 
 <!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="container hero__inner">
-
-    <div class="hero__text">
-      <p class="eyebrow reveal">Люминесцентные чернила для струйных принтеров</p>
-      <h1 class="reveal">Невидимы при свете.<br><span class="grad">Светятся под УФ.</span></h1>
-      <p class="lead reveal">Бесцветные чернила на водной основе для обычных бытовых и офисных струйных принтеров.
-        На бумаге не видно ничего — пока вы не включите ультрафиолетовую лампу 365 нм.</p>
-
-      <div class="hero__cta reveal">
-        <a class="btn btn--primary" href="#order">Оставить заявку</a>
-        <a class="btn btn--ghost" href="#lineup">Посмотреть линейку</a>
+<section class="hero" id="hero" data-cmp-scope aria-label="Флуоресцентные чернила ОЛБО">
+  <div class="hero__media">
+    <!-- Слайдер «УФ ⇄ дневной свет». Кадры совмещены по масштабу: assets/img/hero-uv.jpg и hero-day.jpg -->
+    <div class="cmp cmp--hero" data-cmp data-hover="1" data-unit="дневного света">
+      <picture><source srcset="assets/img/hero-uv.webp" type="image/webp"><img class="cmp__base" src="assets/img/hero-uv.jpg" alt="Флаконы флуоресцентных чернил перед струйным принтером под ультрафиолетовой лампой: составы ярко светятся голубым, зелёным, оранжевым и красным" width="1388" height="929" fetchpriority="high"></picture>
+      <div class="cmp__top">
+        <picture><source srcset="assets/img/hero-day.webp" type="image/webp"><img src="assets/img/hero-day.jpg" alt="Те же флаконы при дневном освещении: чернила выглядят бесцветными и прозрачными" width="1388" height="929" fetchpriority="high"></picture>
       </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="cmp__line" aria-hidden="true"></div>
+      <button class="cmp__handle" type="button" role="slider"
+              aria-label="Переключатель ультрафиолет / дневной свет"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 процентов дневного света">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
 
-      <ul class="badges reveal">
-        <li><span class="dot"></span>Собственные люминофоры «Орлюм»</li>
-        <li><span class="dot"></span>Водная основа</li>
-        <li><span class="dot"></span>УФ 365 и 254 нм</li>
-        <li><span class="dot"></span>Под заказ от 10 мл</li>
-      </ul>
+      <!-- Плашки режимов и подсказка живут внутри кадра: на десктопе его коробка
+           совпадает с коробкой секции, поэтому раскладка там прежняя, а на планшете
+           и телефоне они едут вместе с фотографией, когда та встаёт отдельным блоком -->
+      <span class="cmp__tag cmp__tag--l cmp__tag--uv"><i class="cmp__led" aria-hidden="true"></i>УФ</span>
+      <span class="cmp__tag cmp__tag--r cmp__tag--day"><i class="cmp__led" aria-hidden="true"></i>День</span>
+      <p class="hero__hint">Тяните влево и вправо, чтобы сравнить</p>
     </div>
-
-    <figure class="hero__media reveal">
-      <!-- Слайдер «дневной свет ⇄ УФ». Замена фото: assets/img/hero-day.jpg и hero-uv.jpg -->
-      <div class="cmp cmp--tall" data-cmp data-hover="1">
-        <img class="cmp__base" src="assets/img/hero-day.jpg" alt="Флаконы с бесцветными люминесцентными чернилами перед струйным принтером при дневном освещении" width="864" height="1536" fetchpriority="high">
-        <div class="cmp__top">
-          <img src="assets/img/hero-uv.jpg" alt="Те же флаконы под ультрафиолетовой лампой: чернила ярко светятся зелёным, голубым, розовым и оранжевым" width="864" height="1536" fetchpriority="high">
-        </div>
-        <span class="cmp__tag cmp__tag--l">Дневной свет</span>
-        <span class="cmp__tag cmp__tag--r">УФ&nbsp;365&nbsp;нм</span>
-        <div class="cmp__line" aria-hidden="true"></div>
-        <button class="cmp__handle" type="button" role="slider"
-                aria-label="Переключатель дневной свет / ультрафиолет"
-                aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 процентов УФ-света">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <figcaption class="cmp__hint">Ведите курсором влево и вправо — или тяните ползунок</figcaption>
-    </figure>
-
   </div>
+
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <!-- пробелы вокруг br обязательны: на узких экранах он скрывается через CSS -->
+      <h1 class="hero__line" style="--i:0">Флуоресцентные чернила <br> для струйных принтеров</h1>
+      <p class="hero__claim">
+        <span class="hero__line" style="--i:1">Невидимы при дневном&nbsp;освещении.</span>
+        <span class="hero__line grad" style="--i:2">Светятся под ультрафиолетом.</span>
+      </p>
+      <p class="lead hero__line" style="--i:3">Бесцветные чернила на водной основе для обычных бытовых и офисных струйных принтеров.
+        На бумаге не видно ничего — пока вы не включите ультрафиолетовую лампу 365&nbsp;нм.</p>
+
+      <div class="hero__cta hero__line" style="--i:4">
+        <a class="btn btn--primary btn--hero" href="#order">Оставить заявку</a>
+        <a class="btn btn--quiet" href="#lineup">Посмотреть линейку
+          <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- На широком экране блок уходит вправо и уравновешивает заголовок по диагонали.
+           Карточки полупрозрачные: кадр под ними должен читаться. -->
+      <div class="hero__aside">
+        <ul class="hero__cards hero__line" style="--i:5">
+          <li class="hero__card">
+            <span class="hero__card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="4" width="16" height="10" rx="3.5"/><path d="M12 18v3.5M16 18v6M20 18v3.5"/>
+              </svg>
+            </span>
+            <span class="hero__card-value">365&nbsp;нм</span>
+            <span class="hero__card-label">Длина волны УФ-лампы</span>
+          </li>
+
+          <li class="hero__card">
+            <span class="hero__card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 3h6M14 3v8.5L7.5 24a3 3 0 0 0 2.7 4.4h11.6A3 3 0 0 0 24.5 24L18 11.5V3"/><path d="M10.5 20h11"/>
+              </svg>
+            </span>
+            <span class="hero__card-value">«Орлюм»</span>
+            <span class="hero__card-label">Водорастворимые люминофоры в составе</span>
+          </li>
+
+          <li class="hero__card">
+            <span class="hero__card-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12.5 3h7v4.5l3.2 4.3V27a2 2 0 0 1-2 2h-9.4a2 2 0 0 1-2-2V11.8L12.5 7.5z"/><path d="M9.3 17h13.4"/>
+              </svg>
+            </span>
+            <span class="hero__card-value">от 10 мл</span>
+            <span class="hero__card-label">Минимальная партия, под заказ</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= ЧТО ЭТО ТАКОЕ ================= -->
-<section class="section" id="product">
+<section class="section section--bg" id="product">
+  <div class="section__bg" aria-hidden="true">
+    <picture><source srcset="assets/img/bg-product.webp" type="image/webp"><img src="assets/img/bg-product.jpg" alt="" width="1535" height="1024" loading="lazy"></picture>
+  </div>
+  <div class="section__veil" aria-hidden="true"></div>
+
   <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow">Что это такое</p>
-      <h2>Обычный принтер печатает то, чего не видно</h2>
-      <p class="section__sub">Люминесцентные чернила заправляются в струйный принтер как обычные. Отпечаток остаётся
-        прозрачным при дневном освещении и проявляется ярким свечением под УФ-лампой.</p>
+    <header class="section__head section__head--center">
+      <p class="eyebrow reveal" data-anim="up">Что это такое</p>
+      <h2 class="reveal" data-anim="mask">Обычный принтер печатает то, чего не видно</h2>
+      <p class="section__sub reveal" data-anim="up">Флуоресцентные чернила заправляются в струйный принтер как обычные. Отпечаток остаётся
+        невидимым при дневном освещении и проявляется ярким свечением под УФ-лампой.</p>
     </header>
 
-    <div class="split">
-      <ul class="theses">
-        <li class="reveal">
-          <span class="theses__num">01</span>
-          <h3>Бесцветные чернила на водной основе</h3>
-          <p>В составе — органические люминофоры марки «Орлюм» собственного производства, хорошо растворимые в воде.
-            Без агрессивных растворителей и резкого запаха.</p>
-        </li>
-        <li class="reveal">
-          <span class="theses__num">02</span>
-          <h3>При дневном свете отпечатка не видно</h3>
-          <p>Изображение, текст или метка остаются скрытыми: лист выглядит чистым или сохраняет только основную
-            видимую печать.</p>
-        </li>
-        <li class="reveal">
-          <span class="theses__num">03</span>
-          <h3>Проявляется под ультрафиолетом</h3>
-          <p>Достаточно недорогой УФ-лампы или фонарика 365 нм — скрытый слой мгновенно вспыхивает ярким свечением.
-            Часть составов отзывается и на 254 нм.</p>
-        </li>
-        <li class="reveal">
-          <span class="theses__num">04</span>
-          <h3>Работает на разных подложках</h3>
-          <p>Бумага, картон, плёнка. Возможна полноцветная печать — несколько цветов свечения в одном изображении.</p>
-        </li>
-      </ul>
-
-      <div class="scheme reveal" aria-label="Схема принципа работы">
-        <div class="scheme__step">
-          <div class="scheme__icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 18V8h20v10"/><rect x="7" y="18" width="34" height="14" rx="3"/><path d="M14 32h20v10H14z"/><path d="M12 24h4"/>
-            </svg>
-          </div>
-          <div class="scheme__body">
-            <h4>Печать</h4>
-            <p>Заправляете чернила в струйный принтер и печатаете как обычно.</p>
-          </div>
-        </div>
-        <div class="scheme__arrow" aria-hidden="true"><span></span></div>
-        <div class="scheme__step">
-          <div class="scheme__icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="24" cy="24" r="7"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.5 11.5l3.5 3.5M33 33l3.5 3.5M36.5 11.5 33 15M15 33l-3.5 3.5"/>
-            </svg>
-          </div>
-          <div class="scheme__body">
-            <h4>При дневном свете — пусто</h4>
-            <p>Отпечаток прозрачный, посторонний не увидит ничего.</p>
-          </div>
-        </div>
-        <div class="scheme__arrow" aria-hidden="true"><span></span></div>
-        <div class="scheme__step scheme__step--uv">
-          <div class="scheme__icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="17" y="5" width="14" height="18" rx="4"/><path d="M24 23v6"/><path d="M14 40c0-6 4.5-11 10-11s10 5 10 11z"/><path d="M9 44h30"/>
-            </svg>
-          </div>
-          <div class="scheme__body">
-            <h4>Под УФ-лампой — свечение</h4>
-            <p>Изображение проявляется ярко и контрастно.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <figure class="poster reveal">
-      <img src="assets/img/infographic.jpg" alt="Инфографика: люминесцентные чернила для струйных принтеров — свойства, подложки и области применения" width="1024" height="1024" loading="lazy">
-      <figcaption>Обзор продукта одной картинкой: свойства, подложки и сценарии применения</figcaption>
-    </figure>
+    <ul class="theses">
+      <li class="thesis reveal" data-anim="up">
+        <span class="thesis__num">01</span>
+        <h3>Бесцветные чернила на водной основе</h3>
+        <p>В составе — органические люминофоры марки «Орлюм» собственного производства, хорошо растворимые в воде.
+          Без агрессивных растворителей и резкого запаха.</p>
+      </li>
+      <li class="thesis reveal" data-anim="up">
+        <span class="thesis__num">02</span>
+        <h3>При дневном свете отпечатка не видно</h3>
+        <p>Изображение, текст или метка остаются скрытыми: лист выглядит чистым или сохраняет только основную
+          видимую печать.</p>
+      </li>
+      <li class="thesis reveal" data-anim="up">
+        <span class="thesis__num">03</span>
+        <h3>Проявляется под ультрафиолетом</h3>
+        <p>Достаточно недорогой УФ-лампы или фонарика 365 нм — скрытый слой мгновенно вспыхивает ярким свечением.
+          Часть составов отзывается и на 254 нм.</p>
+      </li>
+      <li class="thesis reveal" data-anim="up">
+        <span class="thesis__num">04</span>
+        <h3>Работает на разных подложках</h3>
+        <p>Бумага, картон, плёнка. Возможна полноцветная печать — несколько цветов свечения в одном изображении.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- ================= КАК ЭТО РАБОТАЕТ ================= -->
-<section class="section section--alt" id="how">
+<section class="section section--alt section--steps" id="how">
+  <div class="steps__bg" aria-hidden="true">
+    <picture><source srcset="assets/img/bg-step-1.webp" type="image/webp"><img src="assets/img/bg-step-1.jpg" data-step="1" class="is-active" alt="" width="1672" height="941" loading="lazy"></picture>
+    <picture><source srcset="assets/img/bg-step-2.webp" type="image/webp"><img src="assets/img/bg-step-2.jpg" data-step="2" alt="" width="1672" height="941" loading="lazy"></picture>
+    <picture><source srcset="assets/img/bg-step-3.webp" type="image/webp"><img src="assets/img/bg-step-3.jpg" data-step="3" alt="" width="1672" height="941" loading="lazy"></picture>
+  </div>
+  <div class="section__veil" aria-hidden="true"></div>
+
   <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow">Как это работает</p>
-      <h2>Три шага до первого свечения</h2>
-      <p class="section__sub">От заправки до готового отпечатка — обычный рабочий процесс, без специального оборудования.</p>
+    <header class="section__head">
+      <p class="eyebrow reveal" data-anim="up">Как это работает</p>
+      <h2 class="reveal" data-anim="mask">Три шага до первого свечения</h2>
+      <p class="section__sub reveal" data-anim="up">От заправки до готового отпечатка — обычный рабочий процесс, без специального оборудования.
+        Выберите шаг — фон покажет, как это выглядит.</p>
     </header>
 
-    <ol class="steps">
-      <li class="step reveal">
-        <div class="step__no">1</div>
-        <h3>Заправляете принтер</h3>
-        <p>Чернила заливаются в СНПЧ или перезаправляемый картридж любого бытового либо офисного струйного принтера.
-          Можно отвести под люминесцентный состав один канал — и печатать скрытый слой поверх обычной печати.</p>
+    <ol class="steps" id="steps">
+      <li class="reveal" data-anim="up">
+        <button class="step" type="button" data-step="1" aria-pressed="true">
+          <span class="step__no">01 <span aria-hidden="true">—</span> Заправка</span>
+          <span class="step__title">Заправляете принтер</span>
+          <span class="step__text">Чернила заливаются в СНПЧ или перезаправляемый картридж любого бытового либо офисного струйного принтера.
+            Можно отвести под флуоресцентный состав один канал — и печатать скрытый слой поверх обычной печати.</span>
+        </button>
       </li>
-      <li class="step reveal">
-        <div class="step__no">2</div>
-        <h3>Печатаете на подходящей бумаге</h3>
-        <p>Нужна бумага, картон или плёнка <strong>без оптических отбеливателей</strong>. Именно на такой подложке
-          свечение получается ярким и чистым — обычная офисная бумага сама светится под УФ и «съедает» эффект.</p>
+      <li class="reveal" data-anim="up">
+        <button class="step" type="button" data-step="2" aria-pressed="false">
+          <span class="step__no">02 <span aria-hidden="true">—</span> Печать</span>
+          <span class="step__title">Печатаете на подходящей бумаге</span>
+          <span class="step__text">Нужна бумага, картон или плёнка <strong>без оптических отбеливателей</strong>. Именно на такой подложке
+            свечение получается ярким и чистым — обычная офисная бумага сама светится под УФ и «съедает» эффект.</span>
+        </button>
       </li>
-      <li class="step reveal">
-        <div class="step__no">3</div>
-        <h3>Проверяете под УФ-лампой</h3>
-        <p>Включаете УФ-фонарик или лампу 365 нм — и скрытое изображение проявляется. Рекомендуем сделать тестовую
-          печать на своей модели принтера и своей бумаге до основного тиража.</p>
+      <li class="reveal" data-anim="up">
+        <button class="step" type="button" data-step="3" aria-pressed="false">
+          <span class="step__no">03 <span aria-hidden="true">—</span> Проверка</span>
+          <span class="step__title">Проверяете под УФ-лампой</span>
+          <span class="step__text">Включаете УФ-фонарик или лампу 365 нм — и скрытое изображение проявляется. Рекомендуем сделать тестовую
+            печать на своей модели принтера и своей бумаге до основного тиража.</span>
+        </button>
       </li>
     </ol>
   </div>
 </section>
 
-<!-- ================= ПРЕИМУЩЕСТВА ================= -->
-<section class="section" id="benefits">
-  <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow">Преимущества</p>
-      <h2>Почему выбирают чернила ОЛБО</h2>
-    </header>
-
-    <div class="grid grid--5">
-      <article class="card card--icon reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="16" cy="16" r="5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8"/>
-          </svg>
-        </div>
-        <h3>Высокая интенсивность свечения</h3>
-        <p>Собственные люминофоры «Орлюм» дают яркий, насыщенный отклик под ультрафиолетом — эффект виден даже
-          при слабой лампе.</p>
-      </article>
-
-      <article class="card card--icon reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 12V5h14v7"/><rect x="4" y="12" width="24" height="10" rx="2.5"/><path d="M9 22h14v6H9z"/><path d="M8 16h3"/>
-          </svg>
-        </div>
-        <h3>Обычное оборудование</h3>
-        <p>Работают с бытовыми и офисными струйными принтерами. Покупать специальную печатную машину не нужно.</p>
-      </article>
-
-      <article class="card card--icon reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 3l11 4v9c0 7-4.7 11.4-11 13-6.3-1.6-11-6-11-13V7z"/><path d="M11 16.5l3.5 3.5L21 13"/>
-          </svg>
-        </div>
-        <h3>Безопасный состав</h3>
-        <p>Водная основа без агрессивных растворителей. Подходит для творческих и детских проектов под присмотром
-          взрослых.</p>
-      </article>
-
-      <article class="card card--icon reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="6" width="18" height="22" rx="2"/><path d="M10 2h18v22"/><path d="M9 13h8M9 18h8M9 23h5"/>
-          </svg>
-        </div>
-        <h3>Разные подложки</h3>
-        <p>Бумага, картон, плёнка. Один состав закрывает и документы, и полиграфию, и сувенирную продукцию.</p>
-      </article>
-
-      <article class="card card--icon reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12.5" cy="12.5" r="6.5"/><circle cx="19.5" cy="12.5" r="6.5"/><circle cx="16" cy="19.5" r="6.5"/>
-          </svg>
-        </div>
-        <h3>Возможна полноцветная печать</h3>
-        <p>Несколько цветов свечения комбинируются в одном изображении — от простой метки до полноцветной картинки.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ================= ПРИМЕНЕНИЕ ================= -->
-<section class="section section--alt" id="usecases">
+<section class="section" id="usecases">
   <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow">Применение</p>
-      <h2>Три задачи, которые решают невидимые чернила</h2>
-      <p class="section__sub">Каждый пример ниже — реальный отпечаток. Проведите курсором по изображению, чтобы
+    <header class="section__head">
+      <p class="eyebrow reveal" data-anim="up">Применение</p>
+      <h2 class="reveal" data-anim="mask">Три задачи, которые решают невидимые чернила</h2>
+      <p class="section__sub reveal" data-anim="up">Каждый пример ниже — реальный отпечаток. Проведите курсором по изображению, чтобы
         увидеть, как он выглядит при дневном свете и под УФ-лампой.</p>
     </header>
 
     <div class="grid grid--3 usecases">
-      <article class="card card--case reveal">
+      <article class="card card--case reveal" data-anim="scale">
         <div class="cmp cmp--square" data-cmp data-hover="1">
-          <img class="cmp__base" src="assets/img/cert-day.jpg" alt="Сертификат при дневном освещении — скрытых меток не видно" width="930" height="930" loading="lazy">
+          <picture><source srcset="assets/img/cert-day.webp" type="image/webp"><img class="cmp__base" src="assets/img/cert-day.jpg" alt="Сертификат при дневном освещении — скрытых меток не видно" width="930" height="930" loading="lazy"></picture>
           <div class="cmp__top">
-            <img src="assets/img/cert-uv.jpg" alt="Тот же сертификат под УФ-лампой: рамка, имя и печать светятся" width="930" height="930" loading="lazy">
+            <picture><source srcset="assets/img/cert-uv.webp" type="image/webp"><img src="assets/img/cert-uv.jpg" alt="Тот же сертификат под УФ-лампой: рамка, имя и печать светятся" width="930" height="930" loading="lazy"></picture>
           </div>
-          <span class="cmp__tag cmp__tag--l">День</span>
-          <span class="cmp__tag cmp__tag--r">УФ</span>
+          <span class="cmp__tag cmp__tag--l cmp__tag--day"><i class="cmp__led" aria-hidden="true"></i>День</span>
+          <span class="cmp__tag cmp__tag--r cmp__tag--uv"><i class="cmp__led" aria-hidden="true"></i>УФ</span>
           <div class="cmp__line" aria-hidden="true"></div>
           <button class="cmp__handle" type="button" role="slider" aria-label="Сертификат: дневной свет или ультрафиолет"
                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 процентов УФ-света">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
         <div class="card__body">
           <h3>Защита документов</h3>
-          <p class="card__who">Кому: бланочным типографиям, учебным центрам, организаторам продаж билетов,
-            службам безопасности.</p>
+          <div class="card__who">
+            <span class="card__who-label">Для кого</span>
+            <ul class="chips">
+              <li>Бланочные типографии</li>
+              <li>Учебные центры</li>
+              <li>Организаторы продаж билетов</li>
+              <li>Службы безопасности</li>
+            </ul>
+          </div>
           <p>Скрытые метки, номера и подписи на договорах, сертификатах, дипломах, пропусках и билетах.
             Подделать документ без знания о невидимом слое невозможно, а проверка занимает секунду — достаточно
             УФ-фонарика на входе или в бухгалтерии.</p>
         </div>
       </article>
 
-      <article class="card card--case reveal">
+      <article class="card card--case reveal" data-anim="scale">
         <div class="cmp cmp--square" data-cmp data-hover="1">
-          <img class="cmp__base" src="assets/img/card-day.jpg" alt="Визитка при дневном освещении — обычная светлая карточка" width="930" height="930" loading="lazy">
+          <picture><source srcset="assets/img/card-day.webp" type="image/webp"><img class="cmp__base" src="assets/img/card-day.jpg" alt="Визитка при дневном освещении — обычная светлая карточка" width="930" height="930" loading="lazy"></picture>
           <div class="cmp__top">
-            <img src="assets/img/card-uv.jpg" alt="Та же визитка под УФ-лампой: текст и цветочный узор светятся зелёным" width="930" height="930" loading="lazy">
+            <picture><source srcset="assets/img/card-uv.webp" type="image/webp"><img src="assets/img/card-uv.jpg" alt="Та же визитка под УФ-лампой: текст и цветочный узор светятся зелёным" width="930" height="930" loading="lazy"></picture>
           </div>
-          <span class="cmp__tag cmp__tag--l">День</span>
-          <span class="cmp__tag cmp__tag--r">УФ</span>
+          <span class="cmp__tag cmp__tag--l cmp__tag--day"><i class="cmp__led" aria-hidden="true"></i>День</span>
+          <span class="cmp__tag cmp__tag--r cmp__tag--uv"><i class="cmp__led" aria-hidden="true"></i>УФ</span>
           <div class="cmp__line" aria-hidden="true"></div>
           <button class="cmp__handle" type="button" role="slider" aria-label="Визитка: дневной свет или ультрафиолет"
                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 процентов УФ-света">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
         <div class="card__body">
           <h3>Открытки, визитки и подарки</h3>
-          <p class="card__who">Кому: фотостудиям, дизайнерам, мастерским хендмейда, небольшим полиграфиям.</p>
+          <div class="card__who">
+            <span class="card__who-label">Для кого</span>
+            <ul class="chips">
+              <li>Фотостудии</li>
+              <li>Дизайнеры</li>
+              <li>Мастерские хендмейда</li>
+              <li>Небольшие полиграфии</li>
+            </ul>
+          </div>
           <p>Визитка, открытка или фотография с «секретным» слоем: пожелание, второй сюжет, скрытый портрет.
             Такой носитель запоминают и показывают знакомым — он работает лучше обычной печати
             за счёт самого эффекта.</p>
         </div>
       </article>
 
-      <article class="card card--case reveal">
+      <article class="card card--case reveal" data-anim="scale">
         <div class="cmp cmp--square" data-cmp data-hover="1">
-          <img class="cmp__base" src="assets/img/invite-day.jpg" alt="Приглашение на мероприятие при дневном освещении" width="930" height="930" loading="lazy">
+          <picture><source srcset="assets/img/invite-day.webp" type="image/webp"><img class="cmp__base" src="assets/img/invite-day.jpg" alt="Приглашение на мероприятие при дневном освещении" width="930" height="930" loading="lazy"></picture>
           <div class="cmp__top">
-            <img src="assets/img/invite-uv.jpg" alt="То же приглашение под УФ-лампой: проявляется светящаяся надпись «Пароль: ОЛБО»" width="930" height="930" loading="lazy">
+            <picture><source srcset="assets/img/invite-uv.webp" type="image/webp"><img src="assets/img/invite-uv.jpg" alt="То же приглашение под УФ-лампой: проявляется светящаяся надпись «Пароль: ОЛБО»" width="930" height="930" loading="lazy"></picture>
           </div>
-          <span class="cmp__tag cmp__tag--l">День</span>
-          <span class="cmp__tag cmp__tag--r">УФ</span>
+          <span class="cmp__tag cmp__tag--l cmp__tag--day"><i class="cmp__led" aria-hidden="true"></i>День</span>
+          <span class="cmp__tag cmp__tag--r cmp__tag--uv"><i class="cmp__led" aria-hidden="true"></i>УФ</span>
           <div class="cmp__line" aria-hidden="true"></div>
           <button class="cmp__handle" type="button" role="slider" aria-label="Приглашение: дневной свет или ультрафиолет"
                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 процентов УФ-света">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
         <div class="card__body">
           <h3>Мероприятия и декор</h3>
-          <p class="card__who">Кому: event-агентствам, клубам и квестам, оформителям, рекламным студиям.</p>
+          <div class="card__who">
+            <span class="card__who-label">Для кого</span>
+            <ul class="chips">
+              <li>Event-агентства</li>
+              <li>Клубы и квесты</li>
+              <li>Оформители</li>
+              <li>Рекламные студии</li>
+            </ul>
+          </div>
           <p>Приглашения со скрытым паролем, зонирование квеста, светящиеся элементы интерьера и рекламные
             материалы для вечеринок. Одна УФ-лампа — и площадка меняется до неузнаваемости.</p>
         </div>
@@ -364,186 +498,219 @@
 </section>
 
 <!-- ================= ЛИНЕЙКА ================= -->
-<section class="section" id="lineup">
+<section class="section section--alt" id="lineup">
   <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow">Линейка продукции</p>
-      <h2>Цвета свечения</h2>
-      <p class="section__sub">Все составы — на водной основе, бесцветные или слабо окрашенные при дневном свете.
+    <header class="section__head">
+      <p class="eyebrow reveal" data-anim="up">Линейка продукции</p>
+      <h2 class="reveal" data-anim="mask">Цвета свечения</h2>
+      <p class="section__sub reveal" data-anim="up">Все составы на водной основе и бесцветные при дневном освещении.
         Цвет в названии — это цвет свечения под ультрафиолетом.</p>
     </header>
 
-    <!-- Развёрнутая карточка-эталон -->
-    <article class="hero-product reveal">
-      <div class="hero-product__media">
-        <div class="swatch swatch--white" data-crop="white" role="img"
-             aria-label="Флакон люминесцентных чернил с белым свечением под ультрафиолетом"></div>
-      </div>
-      <div class="hero-product__body">
-        <p class="eyebrow">Эталон линейки</p>
-        <h3>Белое свечение</h3>
-        <p class="hero-product__lead">Универсальный состав для скрытых меток и полноцветных работ: белое свечение
-          читается на любой подложке и хорошо сочетается с цветными люминофорами.</p>
-
-        <dl class="specs">
-          <div><dt>Основа</dt><dd>Водная, без агрессивных растворителей</dd></div>
-          <div><dt>Состав</dt><dd>Органические люминофоры марки «Орлюм» собственного производства, хорошо растворимые в воде</dd></div>
-          <div><dt>Длина волны</dt><dd>Проявляется под УФ 365 нм</dd></div>
-          <div><dt>Подложки</dt><dd>Бумага, картон, плёнка — без оптических отбеливателей</dd></div>
-          <div><dt>Оборудование</dt><dd>Бытовые и офисные струйные принтеры</dd></div>
-          <div><dt>Минимальная партия</dt><dd>От 10 мл, изготовление под заказ</dd></div>
-        </dl>
-
-        <div class="notice notice--warn">
-          <span class="notice__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3 1.7 21h20.6z"/><path d="M12 9v5M12 17.5v.01"/>
-            </svg>
-          </span>
-          <p><strong>Важно про бумагу.</strong> Флуоресценция проявляется только на бумаге <strong>без оптических
-            отбеливателей</strong>. На обычной офисной бумаге эффекта не будет: подложка сама светится под УФ
-            и полностью перекрывает отпечаток.</p>
-        </div>
-
-        <div class="notice">
-          <span class="notice__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>
-            </svg>
-          </span>
-          <p><strong>Рекомендуем тест.</strong> Перед основным тиражом сделайте пробную печать на своей модели
-            принтера и своей бумаге — результат зависит от печатающей головки и подложки.</p>
-        </div>
-
-        <button class="btn btn--primary" type="button" data-order="Белое свечение">Оставить заявку на белое свечение</button>
-      </div>
-    </article>
-
-    <!-- Сетка цветов -->
     <div class="grid grid--4 lineup">
-      <article class="card card--ink reveal">
-        <div class="swatch swatch--white" data-crop="white" role="img" aria-label="Чернила с белым свечением"></div>
+      <article class="card card--ink reveal" data-anim="scale" style="--ink:#bfe6ff">
+        <div class="ink__media">
+          <picture><source srcset="assets/img/ink-white.webp" type="image/webp"><img src="assets/img/ink-white.jpg" alt="Флакон чернил с белым свечением под ультрафиолетом" width="900" height="900" loading="lazy"></picture>
+        </div>
         <div class="card__body">
           <h3>Белое свечение</h3>
-          <p>Универсальный базовый состав. Проявляется под УФ 365 нм, хорошо читается на тёмных и цветных подложках.</p>
-          <p class="ink__meta">УФ 365 нм · водная основа</p>
           <button class="btn btn--ink" type="button" data-order="Белое свечение">Оставить заявку</button>
         </div>
       </article>
 
-      <article class="card card--ink reveal">
-        <div class="swatch swatch--green" data-crop="green" role="img" aria-label="Чернила с зелёным свечением"></div>
+      <article class="card card--ink reveal" data-anim="scale" style="--ink:#4dff5a">
+        <div class="ink__media">
+          <picture><source srcset="assets/img/ink-green.webp" type="image/webp"><img src="assets/img/ink-green.jpg" alt="Флакон чернил с зелёным свечением под ультрафиолетом" width="900" height="900" loading="lazy"></picture>
+        </div>
         <div class="card__body">
           <h3>Зелёное свечение</h3>
-          <p>Самый яркий и контрастный отклик. Классический выбор для скрытых меток и защитной печати.</p>
-          <p class="ink__meta">УФ 365 нм · максимальная яркость</p>
           <button class="btn btn--ink" type="button" data-order="Зелёное свечение">Оставить заявку</button>
         </div>
       </article>
 
-      <article class="card card--ink reveal">
-        <div class="swatch swatch--blue" data-crop="blue" role="img" aria-label="Чернила с голубым свечением"></div>
+      <article class="card card--ink reveal" data-anim="scale" style="--ink:#c8ff3d">
+        <div class="ink__media">
+          <picture><source srcset="assets/img/ink-lime.webp" type="image/webp"><img src="assets/img/ink-lime.jpg" alt="Флакон чернил с жёлто-зелёным свечением под ультрафиолетом" width="900" height="900" loading="lazy"></picture>
+        </div>
         <div class="card__body">
-          <h3>Голубое свечение</h3>
-          <p>Холодный «космический» оттенок. Хорошо смотрится в декоре, оформлении и художественных сюжетах.</p>
-          <p class="ink__meta">УФ 365 нм · декор и полиграфия</p>
-          <button class="btn btn--ink" type="button" data-order="Голубое свечение">Оставить заявку</button>
+          <h3>Жёлто-зелёное свечение</h3>
+          <button class="btn btn--ink" type="button" data-order="Жёлто-зелёное свечение">Оставить заявку</button>
         </div>
       </article>
 
-      <article class="card card--ink reveal">
-        <div class="swatch swatch--yellow" data-crop="yellow" role="img" aria-label="Чернила с жёлтым свечением"></div>
+      <article class="card card--ink reveal" data-anim="scale" style="--ink:#ffe04a">
+        <div class="ink__media">
+          <picture><source srcset="assets/img/ink-yellow.webp" type="image/webp"><img src="assets/img/ink-yellow.jpg" alt="Флакон чернил с жёлтым свечением под ультрафиолетом" width="900" height="900" loading="lazy"></picture>
+        </div>
         <div class="card__body">
           <h3>Жёлтое свечение</h3>
-          <p>Тёплый насыщенный тон. Часто используется в многоцветных композициях и как акцентный слой.</p>
-          <p class="ink__meta">УФ 365 нм · акцентный слой</p>
           <button class="btn btn--ink" type="button" data-order="Жёлтое свечение">Оставить заявку</button>
         </div>
       </article>
 
-      <article class="card card--ink reveal">
-        <div class="swatch swatch--orange" data-crop="orange" role="img" aria-label="Чернила с оранжевым свечением"></div>
+      <article class="card card--ink reveal" data-anim="scale" style="--ink:#ff9a1f">
+        <div class="ink__media">
+          <picture><source srcset="assets/img/ink-orange.webp" type="image/webp"><img src="assets/img/ink-orange.jpg" alt="Флакон чернил с оранжевым свечением под ультрафиолетом" width="900" height="900" loading="lazy"></picture>
+        </div>
         <div class="card__body">
           <h3>Оранжевое свечение</h3>
-          <p>Плотный тёплый цвет с высокой заметностью. Подходит для предупреждающих и служебных меток.</p>
-          <p class="ink__meta">УФ 365 нм · служебные метки</p>
           <button class="btn btn--ink" type="button" data-order="Оранжевое свечение">Оставить заявку</button>
         </div>
       </article>
 
-      <article class="card card--ink reveal">
-        <div class="swatch swatch--pink" data-crop="pink" role="img" aria-label="Чернила с розовым свечением"></div>
-        <div class="card__body">
-          <h3>Розовое свечение</h3>
-          <p>Яркий праздничный оттенок для открыток, приглашений и оформления мероприятий.</p>
-          <p class="ink__meta">УФ 365 нм · открытки и события</p>
-          <button class="btn btn--ink" type="button" data-order="Розовое свечение">Оставить заявку</button>
+      <article class="card card--ink reveal" data-anim="scale" style="--ink:#ff2f57">
+        <div class="ink__media">
+          <picture><source srcset="assets/img/ink-red.webp" type="image/webp"><img src="assets/img/ink-red.jpg" alt="Флакон чернил с красным свечением под ультрафиолетом" width="900" height="900" loading="lazy"></picture>
         </div>
-      </article>
-
-      <article class="card card--ink reveal">
-        <div class="swatch swatch--red" data-crop="red" role="img" aria-label="Чернила с красным свечением"></div>
         <div class="card__body">
           <h3>Красное свечение</h3>
-          <p>Глубокий тёплый тон. Хорошо работает в паре с зелёным для двухцветных защитных схем.</p>
-          <p class="ink__meta">УФ 365 нм · защитные схемы</p>
           <button class="btn btn--ink" type="button" data-order="Красное свечение">Оставить заявку</button>
         </div>
       </article>
 
-      <article class="card card--ink card--custom reveal">
-        <div class="swatch swatch--custom" role="img" aria-label="Индивидуальный цвет свечения под задачу"></div>
+      <article class="card card--ink reveal" data-anim="scale" style="--ink:#2f7bff">
+        <div class="ink__media">
+          <picture><source srcset="assets/img/ink-blue.webp" type="image/webp"><img src="assets/img/ink-blue.jpg" alt="Флакон чернил с голубым свечением под ультрафиолетом" width="900" height="900" loading="lazy"></picture>
+        </div>
+        <div class="card__body">
+          <h3>Голубое свечение</h3>
+          <button class="btn btn--ink" type="button" data-order="Голубое свечение">Оставить заявку</button>
+        </div>
+      </article>
+
+      <article class="card card--ink card--custom reveal" data-anim="scale" style="--ink:#a855f7">
+        <div class="ink__media">
+          <div class="ink__custom" role="img" aria-label="Индивидуальный цвет свечения под задачу"></div>
+        </div>
         <div class="card__body">
           <h3>Свой цвет под задачу</h3>
-          <p>Нужен оттенок, которого нет в списке, или состав под конкретную подложку и принтер? Подберём
-            рецептуру индивидуально — производство собственное.</p>
-          <p class="ink__meta">Индивидуальная рецептура</p>
           <button class="btn btn--ink" type="button" data-order="Индивидуальный цвет">Обсудить задачу</button>
         </div>
       </article>
     </div>
 
-    <p class="lineup__note reveal">Фотографии передают цвет свечения под УФ-лампой 365 нм. Реальная яркость зависит
+    <p class="lineup__note reveal" data-anim="up">Фотографии передают цвет свечения под УФ-лампой 365 нм. Реальная яркость зависит
       от подложки, плотности печати и мощности лампы.</p>
   </div>
 </section>
+<!-- ================= ПРЕИМУЩЕСТВА ================= -->
+<section class="section section--bg" id="benefits">
+  <div class="section__bg" aria-hidden="true">
+    <picture><source srcset="assets/img/bg-benefits.webp" type="image/webp"><img src="assets/img/bg-benefits.jpg" alt="" width="1536" height="1024" loading="lazy"></picture>
+  </div>
+  <div class="section__veil" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow reveal" data-anim="up">Преимущества</p>
+      <h2 class="reveal" data-anim="mask">Почему заказывают у нас</h2>
+    </header>
+
+    <div class="grid grid--3">
+      <article class="card card--icon reveal" data-anim="up">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="16" cy="11.5" r="7"/><path d="M11.8 17.2 9 29l7-3.8 7 3.8-2.8-11.8"/>
+          </svg>
+        </div>
+        <h3>Уникальный опыт</h3>
+        <p>Флуоресцентные чернила для струйной печати в России делаем только мы. Такую рецептуру нельзя купить
+          готовой — она наработана годами собственных исследований.</p>
+      </article>
+
+      <article class="card card--icon reveal" data-anim="up">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 3h6M14 3v8.5L7.5 24a3 3 0 0 0 2.7 4.4h11.6A3 3 0 0 0 24.5 24L18 11.5V3"/><path d="M10.5 20h11"/>
+          </svg>
+        </div>
+        <h3>Собственное производство</h3>
+        <p>Люминофоры «Орлюм» и чернила производим сами. Вы работаете напрямую с производителем, без посредников.</p>
+      </article>
+
+      <article class="card card--icon reveal" data-anim="up">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M27 18.5A3.5 3.5 0 0 1 23.5 22H11l-6 5V8.5A3.5 3.5 0 0 1 8.5 5h15A3.5 3.5 0 0 1 27 8.5z"/>
+            <path d="M12 11h8M12 16h5"/>
+          </svg>
+        </div>
+        <h3>Поможем с бумагой и печатью</h3>
+        <p>Подскажем подложку, режимы печати и разводку каналов. Консультируем до оплаты.</p>
+      </article>
+
+      <article class="card card--icon reveal" data-anim="up">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12V5h14v7"/><rect x="4" y="12" width="24" height="10" rx="2.5"/><path d="M9 22h14v6H9z"/><path d="M8 16h3"/>
+          </svg>
+        </div>
+        <h3>Обычный струйный принтер</h3>
+        <p>Заливаются в СНПЧ или перезаправляемый картридж. Специальная печатная машина не нужна.</p>
+      </article>
+
+      <article class="card card--icon reveal" data-anim="up">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 8h18M7 16h18M7 24h18"/><circle cx="12" cy="8" r="2.6"/><circle cx="20" cy="16" r="2.6"/><circle cx="14" cy="24" r="2.6"/>
+          </svg>
+        </div>
+        <h3>Рецептура под вашу задачу</h3>
+        <p>Подберём состав под вашу подложку, принтер и оттенок свечения — включая цвет вне стандартной линейки.</p>
+      </article>
+
+      <article class="card card--icon reveal" data-anim="up">
+        <div class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M27 16a11 11 0 1 1-3.6-8.1"/><path d="M27 5v6h-6"/>
+          </svg>
+        </div>
+        <h3>Повторный заказ — тот же состав</h3>
+        <p>Рецептуру вашей партии сохраняем: допечатать тираж позже можно без расхождений в оттенке.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 
 <!-- ================= ЧТО НУЖНО ЗНАТЬ ================= -->
 <section class="section section--alt" id="notice">
   <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow">Честно и заранее</p>
-      <h2>Что нужно знать перед заказом</h2>
-      <p class="section__sub">Продукт технический. Чтобы результат совпал с ожиданиями, разберём ограничения
+    <header class="section__head">
+      <p class="eyebrow reveal" data-anim="up">Честно и заранее</p>
+      <h2 class="reveal" data-anim="mask">Что нужно знать перед заказом</h2>
+      <p class="section__sub reveal" data-anim="up">Продукт технический. Чтобы результат совпал с ожиданиями, разберём ограничения
         до оплаты, а не после.</p>
     </header>
 
     <div class="grid grid--3 facts">
-      <article class="fact fact--warn reveal">
+      <article class="fact reveal" data-anim="up">
+        <span class="fact__tag">Важно</span>
         <h3>Нужна бумага без оптических отбеливателей</h3>
         <p>Это главное условие. Обычная офисная бумага содержит отбеливатели, сама светится под УФ и полностью
           перекрывает отпечаток. Подойдут дизайнерская и небелёная бумага, картон, плёнка. Подскажем, что взять.</p>
       </article>
-      <article class="fact fact--warn reveal">
+      <article class="fact reveal" data-anim="up">
+        <span class="fact__tag">Важно</span>
         <h3>Обязательна тестовая печать</h3>
         <p>Результат зависит от модели принтера, типа головки и подложки. Сначала пробный отпечаток на вашем
           оборудовании — потом тираж. Мы рекомендуем закладывать это время в план.</p>
       </article>
-      <article class="fact reveal">
+      <article class="fact reveal" data-anim="up">
         <h3>Продукт производится под заказ</h3>
-        <p>Мы не держим складских остатков: каждая партия варится под конкретную задачу клиента. Это позволяет
-          отгружать свежий состав и корректировать рецептуру.</p>
+        <p>Мы не держим складских остатков: каждая партия изготавливается под конкретную задачу клиента.
+          Состав приходит к вам с полным сроком годности, а рецептуру можно поправить под ваш материал.</p>
       </article>
-      <article class="fact reveal">
+      <article class="fact reveal" data-anim="up">
         <h3>Минимальная партия — от 10 мл</h3>
         <p>Можно начать с пробного объёма, протестировать на своём принтере и только потом заказывать рабочую партию.</p>
       </article>
-      <article class="fact reveal">
+      <article class="fact reveal" data-anim="up">
         <h3>Сроки — индивидуально</h3>
         <p>Срок изготовления зависит от цвета, объёма и текущей загрузки производства. Точную дату называем
           при подтверждении заказа.</p>
       </article>
-      <article class="fact reveal">
+      <article class="fact reveal" data-anim="up">
         <h3>Хранение и срок годности</h3>
         <p>Беречь от прямых солнечных лучей, хранить при температуре от +15 до +35&nbsp;°C. Срок годности —
           12 месяцев с даты производства.</p>
@@ -552,29 +719,76 @@
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<section class="section" id="faq">
+<!-- ================= УСЛОВИЯ СОТРУДНИЧЕСТВА ================= -->
+<section class="section" id="terms">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow reveal" data-anim="up">Условия сотрудничества</p>
+      <h2 class="reveal" data-anim="mask">Работаем от пробника до регулярных поставок</h2>
+    </header>
+
+    <div class="terms">
+      <div class="terms__grid">
+        <div class="term reveal" data-anim="up">
+          <span class="term__label">Производство</span>
+          <div class="term__value">Под заказ</div>
+          <p>Каждая партия делается под вашу задачу и подложку.</p>
+        </div>
+        <div class="term reveal" data-anim="up">
+          <span class="term__label">Минимальная партия</span>
+          <div class="term__value"><span class="term__num" data-count="10">10</span> мл</div>
+          <p>Можно начать с пробника и проверить состав на своём принтере.</p>
+        </div>
+        <div class="term reveal" data-anim="up">
+          <span class="term__label">Сроки изготовления</span>
+          <div class="term__value">Индивидуально</div>
+          <p>Обсуждаем по каждому заказу и фиксируем до оплаты.</p>
+        </div>
+        <div class="term reveal" data-anim="up">
+          <span class="term__label">Срок годности</span>
+          <div class="term__value"><span class="term__num" data-count="12">12</span> месяцев</div>
+          <p>С даты производства, при хранении +15…+35&nbsp;°C без прямого солнца.</p>
+        </div>
+      </div>
+
+      <div class="terms__who reveal" data-anim="right">
+        <h3>Кому подходит</h3>
+        <ul class="ticks">
+          <li>Типографиям — защитный слой на документах строгой отчётности.</li>
+          <li>Учебным центрам и организаторам мероприятий — дипломы, сертификаты, билеты и пропуска.</li>
+          <li>Дизайн-студиям, фотографам и мастерским — открытки, визитки и фото со скрытым сюжетом.</li>
+          <li>Event-агентствам, клубам и квестам — светящийся декор, приглашения, зонирование площадки.</li>
+          <li>Рекламным агентствам — POS-материалы и промо с УФ-эффектом.</li>
+          <li>Частным мастерам и творческим проектам — небольшие партии от 10 мл.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЧАСТЫЕ ВОПРОСЫ ================= -->
+<section class="section section--alt" id="faq">
   <div class="container container--narrow">
-    <header class="section__head reveal">
-      <p class="eyebrow">FAQ</p>
-      <h2>Частые вопросы</h2>
+    <header class="section__head">
+      <p class="eyebrow reveal" data-anim="up">Вопросы и ответы</p>
+      <h2 class="reveal" data-anim="mask">Частые вопросы</h2>
     </header>
 
     <div class="faq">
-      <div class="faq__item reveal">
+      <div class="faq__item reveal" data-anim="up">
         <button class="faq__q" type="button" aria-expanded="false" id="faq-q1" aria-controls="faq-a1">
           <span>Почему на обычной офисной бумаге ничего не светится?</span>
           <span class="faq__ico" aria-hidden="true"></span>
         </button>
         <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden>
-          <p>В офисную бумагу добавляют оптические отбеливатели — они сами интенсивно светятся под ультрафиолетом.
-            Лист вспыхивает целиком, и отпечаток на его фоне не различить. Нужна бумага, картон или плёнка
-            без оптических отбеливателей: дизайнерская, крафтовая, небелёная. Тогда светится только рисунок,
-            а фон остаётся тёмным.</p>
+          <p>В офисную бумагу добавляют оптические отбеливатели. Под ультрафиолетом они дают собственное
+            холодное синее свечение по всей площади листа — оно перебивает свечение чернил, и рисунок
+            в нём просто теряется. Нужна бумага, картон или плёнка без оптических отбеливателей:
+            дизайнерская, крафтовая, небелёная. Тогда светится только рисунок, а фон остаётся тёмным.</p>
         </div>
       </div>
 
-      <div class="faq__item reveal">
+      <div class="faq__item reveal" data-anim="up">
         <button class="faq__q" type="button" aria-expanded="false" id="faq-q2" aria-controls="faq-a2">
           <span>С какими принтерами совместимы чернила?</span>
           <span class="faq__ico" aria-hidden="true"></span>
@@ -587,7 +801,7 @@
         </div>
       </div>
 
-      <div class="faq__item reveal">
+      <div class="faq__item reveal" data-anim="up">
         <button class="faq__q" type="button" aria-expanded="false" id="faq-q3" aria-controls="faq-a3">
           <span>Насколько состав безопасен? Можно давать детям?</span>
           <span class="faq__ico" aria-hidden="true"></span>
@@ -600,7 +814,7 @@
         </div>
       </div>
 
-      <div class="faq__item reveal">
+      <div class="faq__item reveal" data-anim="up">
         <button class="faq__q" type="button" aria-expanded="false" id="faq-q4" aria-controls="faq-a4">
           <span>Какой минимальный объём и сколько ждать заказ?</span>
           <span class="faq__ico" aria-hidden="true"></span>
@@ -612,7 +826,7 @@
         </div>
       </div>
 
-      <div class="faq__item reveal">
+      <div class="faq__item reveal" data-anim="up">
         <button class="faq__q" type="button" aria-expanded="false" id="faq-q5" aria-controls="faq-a5">
           <span>Нужна ли УФ-лампа и какая именно?</span>
           <span class="faq__ico" aria-hidden="true"></span>
@@ -625,19 +839,19 @@
         </div>
       </div>
 
-      <div class="faq__item reveal">
+      <div class="faq__item reveal" data-anim="up">
         <button class="faq__q" type="button" aria-expanded="false" id="faq-q6" aria-controls="faq-a6">
           <span>Возможна ли полноцветная печать несколькими цветами свечения?</span>
           <span class="faq__ico" aria-hidden="true"></span>
         </button>
         <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
           <p>Да. Цвета свечения комбинируются в одном изображении — от простой двухцветной защитной схемы
-            до полноцветного сюжета. Для этого под люминесцентные составы отводят несколько каналов принтера.
+            до полноцветного сюжета. Для этого под флуоресцентные составы отводят несколько каналов принтера.
             Мы поможем подобрать набор цветов под ваш макет и подскажем, как развести каналы.</p>
         </div>
       </div>
 
-      <div class="faq__item reveal">
+      <div class="faq__item reveal" data-anim="up">
         <button class="faq__q" type="button" aria-expanded="false" id="faq-q7" aria-controls="faq-a7">
           <span>Как хранить чернила и сколько они живут?</span>
           <span class="faq__ico" aria-hidden="true"></span>
@@ -652,62 +866,24 @@
   </div>
 </section>
 
-<!-- ================= УСЛОВИЯ СОТРУДНИЧЕСТВА ================= -->
-<section class="section section--alt" id="terms">
-  <div class="container">
-    <header class="section__head reveal">
-      <p class="eyebrow">Условия сотрудничества</p>
-      <h2>Работаем от пробника до регулярных поставок</h2>
-    </header>
-
-    <div class="terms">
-      <div class="terms__grid">
-        <div class="term reveal">
-          <div class="term__value">Под заказ</div>
-          <p>Каждая партия производится индивидуально, под вашу задачу и подложку.</p>
-        </div>
-        <div class="term reveal">
-          <div class="term__value">от 10 мл</div>
-          <p>Минимальный объём партии — можно начать с пробника для тестовой печати.</p>
-        </div>
-        <div class="term reveal">
-          <div class="term__value">Индивидуально</div>
-          <p>Сроки изготовления обсуждаются по каждому заказу и фиксируются до оплаты.</p>
-        </div>
-        <div class="term reveal">
-          <div class="term__value">12 месяцев</div>
-          <p>Срок годности с даты производства при хранении +15…+35&nbsp;°C без прямого солнца.</p>
-        </div>
-      </div>
-
-      <div class="terms__who reveal">
-        <h3>Кому подходит</h3>
-        <ul class="ticks">
-          <li>Типографиям и бланочным производствам — защитный слой на документах строгой отчётности.</li>
-          <li>Учебным центрам и организаторам мероприятий — дипломы, сертификаты, билеты и пропуска.</li>
-          <li>Дизайн-студиям, фотографам и мастерским — открытки, визитки и фото со скрытым сюжетом.</li>
-          <li>Event-агентствам, клубам и квестам — светящийся декор, приглашения, зонирование площадки.</li>
-          <li>Рекламным агентствам — POS-материалы и промо с УФ-эффектом.</li>
-          <li>Частным мастерам и творческим проектам — небольшие партии от 10 мл.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= ЗАЯВКА ================= -->
 <section class="section section--order" id="order">
-  <div class="order__glow" aria-hidden="true"></div>
+  <div class="order__aura" aria-hidden="true"></div>
   <div class="container container--narrow">
-    <header class="section__head reveal">
-      <p class="eyebrow">Заявка</p>
-      <h2>Получите бесплатную консультацию по чернилам и настройке принтера</h2>
-      <p class="section__sub">Расскажем, какой цвет свечения подойдёт под вашу задачу, какую бумагу выбрать
+    <header class="section__head section__head--center">
+      <p class="eyebrow reveal" data-anim="up">Заявка</p>
+      <h2 class="reveal" data-anim="mask">Получите бесплатную консультацию по чернилам и настройке принтера</h2>
+      <p class="section__sub reveal" data-anim="up">Расскажем, какой цвет свечения подойдёт под вашу задачу, какую бумагу выбрать
         и как настроить печать. Подберём объём и назовём срок изготовления.</p>
     </header>
 
-    <form class="form reveal" id="orderForm" novalidate>
-      <div class="form__row">
+    <div class="form__shell reveal" data-anim="up">
+      <form class="form" id="orderForm" action="send.php" method="post" novalidate>
+        <!-- Ловушка для ботов: человек этого поля не видит и не заполняет -->
+        <div class="form__trap" aria-hidden="true">
+          <label for="f-company">Не заполняйте это поле</label>
+          <input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off">
+        </div>
         <div class="field">
           <label for="f-name">Имя <span class="req" aria-hidden="true">*</span></label>
           <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Как к вам обращаться"
@@ -715,93 +891,55 @@
           <p class="field__err" id="e-name" role="alert" hidden></p>
         </div>
 
-        <div class="field">
-          <label for="f-contact">Телефон или e-mail <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="f-contact" name="contact" autocomplete="tel" placeholder="+7 900 000-00-00 или mail@example.ru"
-                 aria-describedby="e-contact" required>
-          <p class="field__err" id="e-contact" role="alert" hidden></p>
-        </div>
-      </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-phone">Телефон <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel"
+                   placeholder="+7 (900) 000-00-00" maxlength="18" aria-describedby="e-phone" required>
+            <p class="field__err" id="e-phone" role="alert" hidden></p>
+          </div>
 
-      <div class="form__row">
-        <div class="field">
-          <label for="f-time">Удобное время связи</label>
-          <select id="f-time" name="time">
-            <option value="">Не важно</option>
-            <option>Утро, 9:00–12:00</option>
-            <option>День, 12:00–15:00</option>
-            <option>Вечер, 15:00–18:00</option>
-            <option>Напишите в мессенджер или на почту</option>
-          </select>
+          <div class="field">
+            <label for="f-email">Электронная почта <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email"
+                   placeholder="mail@example.ru" aria-describedby="e-email" required>
+            <p class="field__err" id="e-email" role="alert" hidden></p>
+          </div>
         </div>
 
         <div class="field">
-          <label for="f-color">Цвет свечения</label>
-          <select id="f-color" name="color">
-            <option value="">Ещё не выбрал — нужна консультация</option>
-            <option>Белое свечение</option>
-            <option>Зелёное свечение</option>
-            <option>Голубое свечение</option>
-            <option>Жёлтое свечение</option>
-            <option>Оранжевое свечение</option>
-            <option>Розовое свечение</option>
-            <option>Красное свечение</option>
-            <option>Индивидуальный цвет</option>
-            <option>Несколько цветов / полноцвет</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form__row">
-        <div class="field">
-          <label for="f-volume">Ориентировочный объём</label>
-          <select id="f-volume" name="volume">
-            <option value="">Пока не определился</option>
-            <option>Пробник, 10–50 мл</option>
-            <option>50–200 мл</option>
-            <option>200–500 мл</option>
-            <option>Более 500 мл</option>
-            <option>Регулярные поставки</option>
-          </select>
+          <label for="f-comment">Комментарий</label>
+          <textarea id="f-comment" name="comment" rows="4"
+                    placeholder="Опишите задачу: что печатаете, на какой бумаге, какой нужен эффект"></textarea>
         </div>
 
-        <div class="field">
-          <label for="f-printer">Модель принтера</label>
-          <input type="text" id="f-printer" name="printer" placeholder="Например, Epson L800 или Canon G3411">
+        <div class="field field--check">
+          <label class="check">
+            <input type="checkbox" id="f-consent" name="consent" aria-describedby="e-consent" required>
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__text">Я согласен на обработку персональных данных и принимаю
+              <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a>
+              <span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <p class="field__err" id="e-consent" role="alert" hidden></p>
         </div>
-      </div>
 
-      <div class="field">
-        <label for="f-comment">Комментарий</label>
-        <textarea id="f-comment" name="comment" rows="4"
-                  placeholder="Опишите задачу: что печатаете, на какой бумаге, какой нужен эффект"></textarea>
-      </div>
+        <button class="btn btn--primary btn--lg" type="submit">Отправить заявку</button>
+        <p class="form__note">Ответим в рабочее время с 8:30 до 17:00.</p>
 
-      <div class="field field--check">
-        <label class="check">
-          <input type="checkbox" id="f-consent" name="consent" aria-describedby="e-consent" required>
-          <span class="check__box" aria-hidden="true"></span>
-          <span class="check__text">Я согласен на обработку персональных данных и принимаю
-            <a href="privacy.html" target="_blank" rel="noopener">политику обработки персональных данных</a>
-            <span class="req" aria-hidden="true">*</span></span>
-        </label>
-        <p class="field__err" id="e-consent" role="alert" hidden></p>
-      </div>
+        <p class="form__fail" id="formError" role="alert" hidden></p>
 
-      <button class="btn btn--primary btn--lg" type="submit">Отправить заявку</button>
-      <p class="form__note">Ответим в рабочее время. Заявка ни к чему не обязывает — сначала консультация,
-        потом расчёт.</p>
-
-      <div class="form__success" id="formSuccess" role="status" hidden>
-        <span class="form__success-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
-        </span>
-        <div>
-          <strong>Заявка отправлена</strong>
-          <p>Спасибо! Мы свяжемся с вами в указанное время и поможем подобрать состав, цвет и подложку.</p>
+        <div class="form__success" id="formSuccess" role="status" hidden>
+          <span class="form__success-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
+          </span>
+          <div>
+            <strong>Заявка отправлена</strong>
+            <p>Спасибо! Мы свяжемся с вами и поможем подобрать состав, цвет и подложку.</p>
+          </div>
         </div>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -812,22 +950,22 @@
   <div class="container footer__inner">
 
     <div class="footer__col footer__col--brand">
-      <span class="brand__plate brand__plate--lg">
-        <img class="brand__logo" src="assets/img/logo.png" alt="Логотип ОЛБО" width="900" height="417" loading="lazy">
-        <span class="brand__name">ООО Фирма «ОЛБО»</span>
-      </span>
-      <p class="footer__about">Производство люминесцентных чернил и органических люминофоров «Орлюм».
+      <a class="brand brand--lg" href="#hero" data-to-top aria-label="ООО Фирма ОЛБО — наверх страницы">
+        <picture><source srcset="assets/img/logo-light.webp" type="image/webp"><img class="brand__logo" src="assets/img/logo-light.png" alt="" width="900" height="417" loading="lazy"></picture>
+        <span class="brand__divider" aria-hidden="true"></span>
+        <span class="brand__name">ООО&nbsp;Фирма&nbsp;«ОЛБО»</span>
+      </a>
+      <p class="footer__about">Производство флуоресцентных чернил и органических люминофоров «Орлюм».
         Разработка составов под задачу заказчика.</p>
     </div>
 
     <div class="footer__col">
       <h3>Контакты</h3>
-      <!-- ЗАМЕНИТЬ на реальные контакты -->
       <ul class="footer__list">
-        <li><a href="tel:+70000000000">+7 (000) 000-00-00</a></li>
-        <li><a href="mailto:info@olbo.ru">info@olbo.ru</a></li>
-        <li>Пн–Пт, 9:00–18:00 (МСК)</li>
-        <li>г. ____________, ул. ____________, д. ___</li>
+        <li><a href="tel:+74999669706">+7 (499) 966-97-06</a></li>
+        <li><a href="mailto:info@firma-olbo.ru">info@firma-olbo.ru</a></li>
+        <li>Пн–Пт, 8:30 – 17:00 (МСК)</li>
+        <li>107143, г. Москва,<br>1-й Иртышский проезд, д. 10А, стр. 1</li>
       </ul>
     </div>
 
@@ -836,35 +974,45 @@
       <ul class="footer__list">
         <li><a href="#product">Продукт</a></li>
         <li><a href="#how">Как это работает</a></li>
-        <li><a href="#benefits">Преимущества</a></li>
         <li><a href="#usecases">Применение</a></li>
         <li><a href="#lineup">Линейка</a></li>
+        <li><a href="#benefits">Преимущества</a></li>
         <li><a href="#notice">Перед заказом</a></li>
-        <li><a href="#faq">FAQ</a></li>
         <li><a href="#terms">Условия</a></li>
+        <li><a href="#faq">Частые вопросы</a></li>
         <li><a href="#order">Оставить заявку</a></li>
       </ul>
     </div>
 
     <div class="footer__col">
       <h3>Реквизиты</h3>
-      <!-- ЗАМЕНИТЬ на реальные реквизиты -->
       <ul class="footer__list footer__list--req">
         <li>ООО Фирма «ОЛБО»</li>
-        <li>ИНН 0000000000</li>
-        <li>КПП 000000000</li>
-        <li>ОГРН 0000000000000</li>
-        <li>Юр. адрес: ____________________</li>
+        <li>ИНН 7718042698</li>
+        <li>КПП 771801001</li>
+        <li>ОГРН 1027700363888</li>
+        <li>Юр. адрес: 107143, г. Москва,<br>1-й Иртышский проезд, д. 10А, стр. 1</li>
       </ul>
     </div>
   </div>
 
   <div class="container footer__bottom">
     <p>© <span id="year">2026</span> ООО Фирма «ОЛБО». Все права защищены.</p>
-    <p><a href="privacy.html">Политика обработки персональных данных</a></p>
+    <p><a href="privacy.html">Политика конфиденциальности</a></p>
   </div>
 </footer>
 
-<script src="script.js" defer></script>
+<!-- ================= COOKIE ================= -->
+<div class="cookie" id="cookie" role="dialog" aria-modal="false"
+     aria-labelledby="cookieText" hidden>
+  <p class="cookie__text" id="cookieText">
+    Нажмите «ОК», если вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener">условиями</a>
+    обработки cookies и ваших данных о поведении на сайте, необходимых для аналитики.
+    Запретить обработку cookies вы сможете через браузер.
+  </p>
+  <button class="btn btn--primary btn--sm cookie__ok" type="button" id="cookieOk">ОК</button>
+</div>
+
+<script src="script.js?v=3" defer></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+# robots.txt — ООО Фирма «ОЛБО»
+#
+# ПЕРЕД ПУБЛИКАЦИЕЙ: подставьте домен в строку Sitemap ниже.
+
+User-agent: *
+Allow: /
+
+# Обработчик формы и служебные файлы индексировать незачем
+Disallow: /send.php
+Disallow: /config.php
+Disallow: /.formdata/
+
+# Метки рекламных кампаний создают дубли одной и той же страницы
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&_openstat
+
+# Карта сайта: замените ___ваш-домен___ на реальный адрес
+Sitemap: https://___ваш-домен___/sitemap.xml
